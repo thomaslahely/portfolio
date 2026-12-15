@@ -4,49 +4,323 @@ import CarteProjet from '../components/CarteProjet.astro';
 import { projetsTries } from '../lib/projets';
 
 const projets = (await projetsTries()).slice(0, 4);
+
+// Contenu tiré du CV (contenu/cv.md) : à garder cohérent avec lui.
+// Questions d'exemple : formulées comme celles d'un recruteur, à la 3e personne comme le reste du chat.
+const questions = [
+  "Quels projets d'IA générative Thomas a-t-il réalisés ?",
+  "Qu'a-t-il fait au laboratoire MATIM ?",
+  'Quand est-il disponible pour un stage ?',
+];
+
+const domaines = [
+  {
+    titre: 'IA générative et RAG',
+    texte: 'Ingestion de documents, embeddings multilingues (E5), recherche sémantique, et une évaluation chiffrée : recall@k sur questions annotées, seuil de refus.',
+  },
+  {
+    titre: 'Machine learning interprétable',
+    texte: 'scikit-learn, XGBoost, Keras/TensorFlow, et des prédictions expliquées avec SHAP. Réduction de dimension et problème inverse au laboratoire MATIM.',
+  },
+  {
+    titre: 'Du modèle à la production',
+    texte: 'API FastAPI, Docker, Linux : ce site et son assistant tournent sur un serveur que j’administre moi-même.',
+  },
+  {
+    titre: 'IA embarquée',
+    texte: 'Reconnaissance de chants d’oiseaux en temps réel sur un microcontrôleur ESP32, avec Edge Impulse et un modèle quantifié.',
+  },
+];
+
+const experiences = [
+  {
+    dates: 'Avr. – juin 2026',
+    poste: 'Assistant de recherche, machine learning et éléments finis',
+    lieu: 'Laboratoire MATIM, Université de Reims',
+    lien: '/projets/recherche-matim-fibres-vegetales/',
+  },
+  {
+    dates: 'Juil. – août 2025',
+    poste: 'Chargé de middle office, service Monétique',
+    lieu: 'BforBank, Paris La Défense',
+  },
+  {
+    dates: 'Avr. – juil. 2025',
+    poste: 'Développeur mobile full stack',
+    lieu: 'LAB-I, Université de Reims Champagne-Ardenne',
+  },
+];
 ---
 
 <Base>
   <section class="intro">
-    <h1>Thomas Lahely</h1>
-    <p class="accroche">
-      Étudiant en Master 2 Informatique, parcours Intelligence Artificielle,
-      à la recherche d'une alternance.
+    <p class="dispo entre">Stage de fin d'études en IA dès mars 2027</p>
+    <h1 class="nom entre">Thomas Lahely</h1>
+    <p class="accroche entre">
+      Étudiant en Master 2 Intelligence Artificielle à l'Université de Reims, je construis des outils
+      d'IA de bout en bout, et je mesure ce qu'ils valent.
     </p>
-    <p>
-      J'aime construire des choses qui tournent pour de vrai : un RAG codé à la main,
-      le serveur qui l'héberge, et ce qu'il faut pour le surveiller.
-      Le plus simple pour me découvrir : posez une question à mon assistant,
-      il répond à partir des pages de ce site.
+    <p class="preuve entre">
+      Mon assistant documentaire retrouve le bon passage dans 94,4 % des cas sur 100 questions annotées.
+      Au hackathon IA frugale, notre équipe a montré qu'un même calcul peut consommer jusqu'à 33 fois
+      moins d'énergie.
     </p>
-    <p class="actions">
-      <a class="principal" href="#" data-ouvrir-chat>Poser une question</a>
+
+    <!-- L'assistant (Chat.astro) écoute ce formulaire et ces boutons : data-poser-question, data-question.
+         Champ sans attribut name : si le script ne charge pas, la question ne part pas dans l'URL. -->
+    <form class="demande entre" data-poser-question>
+      <label class="demande-titre" for="question-accueil">Interrogez mon assistant</label>
+      <p class="demande-aide">Il répond à partir des pages de ce site, en citant ses sources.</p>
+      <div class="demande-ligne">
+        <input id="question-accueil" type="text" maxlength="500" autocomplete="off" required
+               placeholder="Votre question…" />
+        <button type="submit">Demander</button>
+      </div>
+      <div class="demande-idees" role="group" aria-label="Exemples de questions">
+        {questions.map((q) => <button type="button" data-question={q}>{q}</button>)}
+      </div>
+    </form>
+
+    <p class="liens entre">
       <a href="/a-propos/">Mon parcours</a>
+      <a href="#contact">Me contacter</a>
     </p>
   </section>
 
+  <h2>Ce que je fais</h2>
+  <ul class="domaines">
+    {domaines.map((d) => (
+      <li>
+        <h3>{d.titre}</h3>
+        <p>{d.texte}</p>
+      </li>
+    ))}
+  </ul>
+
   <h2>Projets à la une</h2>
   <div class="grille">
-    {projets.map((projet) => <CarteProjet projet={projet} />)}
+    {projets.map((projet) => <CarteProjet projet={projet} niveau="h3" />)}
   </div>
-  <p><a href="/projets/">Voir tous les projets →</a></p>
+  <p><a href="/projets/">Voir tous les projets</a></p>
+
+  <h2>Expériences</h2>
+  <ol class="parcours">
+    {experiences.map((e) => (
+      <li>
+        <span class="dates">{e.dates}</span>
+        <span>
+          <strong>{e.lien ? <a href={e.lien}>{e.poste}</a> : e.poste}</strong>
+          <span class="lieu">{e.lieu}</span>
+        </span>
+      </li>
+    ))}
+  </ol>
+  <p><a href="/a-propos/">Formation, compétences et parcours complet</a></p>
+
+  <h2>Distinctions</h2>
+  <ul class="distinctions">
+    <li>
+      <strong><a href="/projets/hackathon-ia-frugale/">Prix SEN-S</a></strong>, hackathon « IA frugale et efficiente »,
+      Université de Reims, décembre 2026 : jusqu'à 33 fois moins d'énergie pour le même calcul.
+    </li>
+    <li>
+      <strong>3ᵉ place</strong>, HackSecuReims 2026, compétition de cybersécurité (CTF, 40 équipes) :
+      OSINT et analyse forensique.
+    </li>
+  </ul>
+
+  <section class="contact" id="contact">
+    <h2>Me contacter</h2>
+    <p>
+      Vous proposez un stage de fin d'études en IA à partir de mars 2027 ?
+      Je serai ravi d'en discuter.
+    </p>
+    <p class="actions">
+      <a class="principal" href="mailto:thomasun59@gmail.com">M'écrire</a>
+      <a href="https://www.linkedin.com/in/thomas-lahely-7a198336b/" rel="me">LinkedIn</a>
+      <a href="https://github.com/thomaslahely" rel="me">GitHub</a>
+    </p>
+  </section>
 </Base>
 
 <style>
-  .intro { margin-bottom: 2.5rem; }
-  .accroche { font-size: 1.2rem; color: var(--texte); font-weight: 500; }
-  .intro p { color: var(--discret); }
-  .actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1.5rem; }
+  /* ---------- En-tête de page ---------- */
+  .intro { padding-top: 0.5rem; }
+  .dispo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--bordure);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .dispo::before {
+    content: '';
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--ok);
+  }
+  .nom {
+    margin: 1.1rem 0 0.9rem;
+    font-size: clamp(2.6rem, 9vw, 3.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 750;
+  }
+  .accroche {
+    margin: 0 0 0.9rem;
+    font-size: 1.3rem;
+    line-height: 1.4;
+    font-weight: 500;
+    max-width: 34em;
+  }
+  .preuve { margin: 0; color: var(--discret); }
+
+  /* ---------- L'assistant, élément central de la page ---------- */
+  .demande {
+    margin-top: 2rem;
+    padding: 1.2rem 1.25rem 1.15rem;
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--bordure));
+    border-radius: 14px;
+    box-shadow: 0 10px 30px -18px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+  .demande-titre { display: block; font-weight: 650; font-size: 1.12rem; }
+  .demande-aide { margin: 0.15rem 0 0.9rem; color: var(--discret); font-size: 0.92rem; }
+  .demande-ligne { display: flex; gap: 0.5rem; }
+  .demande input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    background: var(--fond);
+    color: var(--texte);
+    font: inherit;
+    font-size: 17px; /* ≥ 16 px : pas de zoom automatique sur iPhone */
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+  .demande input::placeholder { color: var(--discret); opacity: 1; }
+  .demande input:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-pale);
+  }
+  .demande-ligne button,
   .principal {
-    padding: 0.6rem 1.1rem;
+    flex: none;
+    padding: 0.7rem 1.1rem;
+    border: none;
     border-radius: 8px;
     background: var(--accent);
     color: var(--accent-texte);
+    font: inherit;
     font-weight: 600;
     text-decoration: none;
+    cursor: pointer;
+    transition: transform 160ms var(--ease-out), background-color 150ms ease;
   }
+  .demande-idees { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem; }
+  .demande-idees button {
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--bordure);
+    border-radius: 999px;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    font-size: 0.9rem;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease;
+  }
+  .demande-ligne button:active,
+  .principal:active,
+  .demande-idees button:active { transform: scale(0.97); }
+  @media (hover: hover) and (pointer: fine) {
+    .demande-ligne button:hover, .principal:hover { background: var(--accent-fort); }
+    .demande-idees button:hover { background: var(--accent-pale); border-color: var(--accent); }
+  }
+
+  .liens { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 1.25rem 0 0; }
+
+  /* ---------- Sections ---------- */
+  .domaines {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1.4rem 2.25rem;
+  }
+  .domaines h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+  .domaines p { margin: 0; color: var(--discret); font-size: 0.95rem; }
+
   .grille { display: grid; gap: 1rem; margin-bottom: 1rem; }
+
+  .parcours { list-style: none; padding: 0; margin: 0; }
+  .parcours li {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 0.25rem 1rem;
+    max-width: none;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--bordure);
+  }
+  .parcours li:first-child { border-top: 1px solid var(--bordure); }
+  .dates { color: var(--discret); font-size: 0.95rem; }
+  .parcours strong { display: block; }
+  .parcours strong a { color: var(--texte); }
+  .lieu { color: var(--discret); font-size: 0.95rem; }
+
+  .distinctions { padding-left: 1.2rem; }
+  .distinctions li { margin-bottom: 0.5rem; }
+  .distinctions li::marker { color: var(--accent); }
+
+  .contact {
+    margin-top: 3rem;
+    padding: 0.25rem 1.5rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--bordure);
+    border-radius: 14px;
+  }
+  .contact h2 { margin-top: 1.25rem; }
+  .contact p { color: var(--discret); }
+  .actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1.25rem; }
+
   @media (min-width: 640px) {
-    .grille { grid-template-columns: 1fr 1fr; }
+    .domaines, .grille { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .parcours li { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Entrée de la page (une seule fois, au chargement) ----------
+     Le nom mène, l'accroche et sa preuve suivent ensemble, puis l'assistant et les liens.
+     Écarts qui raccourcissent (0 → 100 → 180 ms) pour une vague, pas une file d'attente.
+     Le badge ne fait que s'allumer avec le nom. Rien d'autre ne bouge. */
+  .entre {
+    animation: var(--anim, entree) var(--duree, 560ms) var(--ease-out) var(--delai, 0ms) both;
+  }
+  .dispo { --anim: fondu; --duree: 400ms; }
+  .nom { --monte: 14px; --duree: 620ms; }
+  .accroche, .preuve { --monte: 8px; --delai: 100ms; }
+  .demande, .liens { --monte: 6px; --delai: 180ms; --duree: 520ms; }
+  @keyframes entree {
+    from { opacity: 0; transform: translateY(var(--monte, 8px)); }
+  }
+  @keyframes fondu {
+    from { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    /* Pas de déplacement ni de décalage : tout apparaît ensemble, en fondu court */
+    .entre { animation: fondu 300ms ease both; }
+    .demande-ligne button:active,
+    .principal:active,
+    .demande-idees button:active { transform: none; }
   }
 </style>

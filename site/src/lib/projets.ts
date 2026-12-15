@@ -1,10 +1,16 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 // Projets mis en avant, dans cet ordre ; les autres suivent par ordre alphabétique.
+// Les 4 premiers sont affichés sur la page d'accueil (« Projets à la une »).
 const ORDRE = [
+  'assistant-documentaire-rag',
+  'credit-risk-scoring',
   'chatbot-rag-portfolio',
-  'clustering-kmeans-nlp',
+  'capteur-biodiversite-esp32',
+  'recherche-matim-fibres-vegetales',
+  'hackathon-ia-frugale',
   'vps-lahely',
+  'clustering-kmeans-nlp',
   'monitoring-remotelabz',
 ];
 

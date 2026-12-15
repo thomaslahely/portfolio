@@ -189,6 +189,32 @@ const suggestions = [
     champ.value = '';
     envoyer(question);
   });
+
+  // L'accueil pose une question sans passer par le bouton flottant :
+  // <form data-poser-question> (son champ texte) et <button data-question="…">.
+  function poserDepuisLaPage(question: string) {
+    basculer(true);
+    if (enCours) return false; // une réponse s'affiche encore : la question reste dans le champ de la page
+    envoyer(question);
+    return true;
+  }
+  document.querySelectorAll<HTMLFormElement>('form[data-poser-question]').forEach((f) =>
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const champPage = f.querySelector('input') as HTMLInputElement;
+      if (poserDepuisLaPage(champPage.value)) champPage.value = '';
+    }),
+  );
+  document.querySelectorAll<HTMLElement>('[data-question]').forEach((b) =>
+    b.addEventListener('click', () => poserDepuisLaPage(b.dataset.question!)),
+  );
+  // Le bouton flottant ferait doublon (et recouvrirait l'assistant sur mobile) tant que
+  // l'assistant de la page est visible : il s'efface, puis revient quand on a défilé plus bas.
+  const assistantDeLaPage = document.querySelector('form[data-poser-question]');
+  if (assistantDeLaPage && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entree]) => bouton.classList.toggle('efface', entree.isIntersecting))
+      .observe(assistantDeLaPage);
+  }
   fil.addEventListener('click', (e) => {
     const suggestion = (e.target as HTMLElement).closest<HTMLElement>('[data-suggestion]');
     if (suggestion) envoyer(suggestion.dataset.suggestion!);
@@ -210,8 +236,18 @@ const suggestions = [
     font-weight: 600;
     cursor: pointer;
     box-shadow: 0 4px 16px rgb(0 0 0 / 0.18);
+    transition: transform 160ms var(--ease-out), background-color 150ms ease,
+                opacity 200ms ease, visibility 0s linear 0s;
   }
   .chat-bouton[hidden] { display: none; }
+  /* Accueil : effacé tant que l'assistant de la page est à l'écran (sortie plus rapide que l'entrée) */
+  .chat-bouton.efface {
+    opacity: 0;
+    transform: translateY(8px);
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 150ms ease, transform 150ms var(--ease-out), visibility 0s linear 150ms;
+  }
 
   .chat-panneau {
     position: fixed;
@@ -229,6 +265,17 @@ const suggestions = [
     font-size: 0.95rem;
   }
   .chat-panneau[hidden] { display: none; }
+  /* Ouverture : le panneau naît là où était le bouton (coin bas droit). Fermeture instantanée. */
+  .chat-panneau:not([hidden]) {
+    transform-origin: bottom right;
+    animation: panneau-entree 220ms var(--ease-out);
+  }
+  @keyframes panneau-entree {
+    from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  }
+  @keyframes panneau-fondu {
+    from { opacity: 0; }
+  }
 
   .chat-entete {
     display: flex;
@@ -256,19 +303,21 @@ const suggestions = [
     flex-direction: column;
     gap: 0.75rem;
   }
-  .chat-msg {
+  /* Les bulles sont créées en JavaScript : elles n'ont pas l'attribut data-astro-cid que
+     reçoivent les éléments du gabarit, donc les règles doivent passer par :global(). */
+  .chat-fil :global(.chat-msg) {
     max-width: 90%;
     padding: 0.6rem 0.85rem;
     border-radius: 12px;
     overflow-wrap: anywhere;
   }
-  .chat-msg :global(p) { margin: 0 0 0.5em; }
-  .chat-msg :global(p:last-child) { margin-bottom: 0; }
-  .chat-msg :global(ul) { margin: 0.25em 0 0.5em; padding-left: 1.2em; }
-  .chat-msg.user { align-self: flex-end; background: var(--accent); color: var(--accent-texte); }
-  .chat-msg.assistant { align-self: flex-start; background: var(--code); }
-  .chat-msg.erreur { color: #c62828; }
-  .chat-msg.en-attente:empty::after { content: '…'; animation: clignote 1s infinite; }
+  .chat-fil :global(.chat-msg p) { margin: 0 0 0.5em; }
+  .chat-fil :global(.chat-msg p:last-child) { margin-bottom: 0; }
+  .chat-fil :global(.chat-msg ul) { margin: 0.25em 0 0.5em; padding-left: 1.2em; }
+  .chat-fil :global(.chat-msg.user) { align-self: flex-end; background: var(--accent); color: var(--accent-texte); }
+  .chat-fil :global(.chat-msg.assistant) { align-self: flex-start; background: var(--code); }
+  .chat-fil :global(.chat-msg.erreur) { color: var(--erreur); }
+  .chat-fil :global(.chat-msg.en-attente:empty::after) { content: '…'; animation: clignote 1s infinite; }
   @keyframes clignote { 50% { opacity: 0.3; } }
 
   .chat-suggestions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; }
@@ -307,6 +356,32 @@ const suggestions = [
     cursor: pointer;
   }
   .chat-form button:disabled { opacity: 0.5; cursor: wait; }
+
+  /* Retours d'interaction : pression sur tous les boutons, survol seulement à la souris */
+  .chat-form button, .chat-suggestions button {
+    transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease;
+  }
+  .chat-bouton:active,
+  .chat-form button:active:not(:disabled),
+  .chat-suggestions button:active { transform: scale(0.97); }
+  .chat-form input { transition: border-color 150ms ease, box-shadow 150ms ease; }
+  .chat-form input:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-pale);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .chat-bouton:hover, .chat-form button:hover:not(:disabled) { background: var(--accent-fort); }
+    .chat-suggestions button:hover { background: var(--accent-pale); border-color: var(--accent); }
+    .chat-fermer:hover { color: var(--texte); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chat-panneau:not([hidden]) { animation-name: panneau-fondu; }
+    .chat-bouton.efface { transform: none; }
+    .chat-bouton:active,
+    .chat-form button:active:not(:disabled),
+    .chat-suggestions button:active { transform: none; }
+  }
   .chat-mention { margin: 0; padding: 0.25rem 1rem 0.6rem; color: var(--discret); font-size: 0.75rem; }
 
   .visuellement-cache {

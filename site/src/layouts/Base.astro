@@ -1,5 +1,8 @@
 ---
 import Chat from '../components/Chat.astro';
+// Police auto-hébergée (fichiers servis depuis /_astro/, aucun appel à Google Fonts).
+// En production, la CSP doit autoriser font-src 'self' (Caddyfile) ; sinon : repli sur la police système.
+import '@fontsource-variable/schibsted-grotesk';
 
 interface Props {
   titre?: string;
@@ -8,7 +11,7 @@ interface Props {
   type?: 'website' | 'article';
 }
 const DESCRIPTION_DEFAUT =
-  "Portfolio de Thomas Lahely, étudiant en Master 2 Informatique parcours IA, en recherche d'alternance.";
+  "Portfolio de Thomas Lahely, étudiant en Master 2 Intelligence Artificielle, à la recherche d'un stage de fin d'études en IA à partir de mars 2027.";
 const { titre, type = 'website' } = Astro.props;
 // « || » et pas une valeur par défaut : un résumé vide ('') doit aussi retomber sur la description du site
 const description = Astro.props.description || DESCRIPTION_DEFAUT;
@@ -42,7 +45,7 @@ const image = new URL('/og.png', Astro.site).href;
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Thomas Lahely, étudiant en Master 2 Informatique parcours IA" />
+    <meta property="og:image:alt" content="Thomas Lahely, étudiant en Master 2 Intelligence Artificielle" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
@@ -71,27 +74,39 @@ const image = new URL('/og.png', Astro.site).href;
 </html>
 
 <style is:global>
+  /* Palette « chlorophylle » : le vert relie les projets (fibres végétales, biodiversité, IA frugale).
+     Contrastes vérifiés : texte et accent ≥ 4,5:1 sur fond et surface, en clair comme en sombre. */
   :root {
-    --fond: #fbfbfa;
+    --fond: #f6f8f7;
     --surface: #ffffff;
-    --texte: #1d1d1f;
-    --discret: #5f6368;
-    --bordure: #e3e3e0;
-    --accent: #2f5bd3;
+    --texte: #18201d;
+    --discret: #56625d;
+    --bordure: #dce3e0;
+    --accent: #1e6a4c;
+    --accent-fort: #17553d;
+    --accent-pale: #e4f0ea;
     --accent-texte: #ffffff;
-    --code: #f1f1ee;
+    --code: #eef2f0;
+    --ok: #1f9d55;
+    --erreur: #b42318;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --police: 'Schibsted Grotesk Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --fond: #151517;
-      --surface: #1e1e21;
-      --texte: #ececef;
-      --discret: #a1a1aa;
-      --bordure: #303035;
-      --accent: #7f9dff;
-      --accent-texte: #0d0d10;
-      --code: #26262b;
+      --fond: #111614;
+      --surface: #19201d;
+      --texte: #e5ece8;
+      --discret: #9aa8a1;
+      --bordure: #2b3531;
+      --accent: #6ccb9c;
+      --accent-fort: #8ad8b1;
+      --accent-pale: #1c2d25;
+      --accent-texte: #0c1310;
+      --code: #1f2824;
+      --ok: #4fd08a;
+      --erreur: #ff9b8f;
       color-scheme: dark;
     }
   }
@@ -102,7 +117,8 @@ const image = new URL('/og.png', Astro.site).href;
     margin: 0;
     background: var(--fond);
     color: var(--texte);
-    font: 17px/1.65 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font: 17px/1.6 var(--police);
+    font-optical-sizing: auto;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -110,17 +126,28 @@ const image = new URL('/og.png', Astro.site).href;
   main {
     flex: 1;
     width: 100%;
-    max-width: 46rem;
+    max-width: 48rem;
     margin: 0 auto;
-    padding: 2rem 1rem 4rem;
+    padding: 2.5rem 1.25rem 4rem;
   }
-  a { color: var(--accent); text-underline-offset: 0.15em; }
-  h1 { font-size: 2rem; line-height: 1.2; margin: 0.5rem 0 1.25rem; letter-spacing: -0.01em; }
-  h2 { font-size: 1.3rem; margin: 2.25rem 0 0.5rem; }
-  h3 { font-size: 1.1rem; margin: 1.5rem 0 0.25rem; }
+  /* Lignes de lecture < 80 caractères, même dans une colonne large */
+  main p, main li { max-width: 68ch; }
+
+  a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover { text-decoration-thickness: 2px; }
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  /* Échelle : 17 · 19 · 24 · 36 (· 60 pour le nom, sur l'accueil) */
+  h1 { font-size: 2.25rem; line-height: 1.15; margin: 0.5rem 0 1.25rem; letter-spacing: -0.02em; font-weight: 700; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin: 3rem 0 0.75rem; letter-spacing: -0.01em; font-weight: 650; }
+  h3 { font-size: 1.12rem; line-height: 1.3; margin: 1.75rem 0 0.35rem; font-weight: 650; }
+  strong { font-weight: 650; }
   code { background: var(--code); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
   pre { background: var(--code); padding: 1rem; border-radius: 8px; overflow-x: auto; }
   pre code { background: none; padding: 0; }
+  ::selection { background: var(--accent-pale); }
 
   .entete {
     display: flex;
@@ -128,15 +155,18 @@ const image = new URL('/og.png', Astro.site).href;
     gap: 0.5rem 1.5rem;
     align-items: baseline;
     justify-content: space-between;
-    max-width: 46rem;
+    max-width: 48rem;
     width: 100%;
     margin: 0 auto;
-    padding: 1.25rem 1rem 0;
+    padding: 1.25rem 1.25rem 0;
   }
-  .logo { font-weight: 700; color: var(--texte); text-decoration: none; }
+  .logo { font-weight: 700; color: var(--texte); text-decoration: none; letter-spacing: -0.01em; }
   .entete nav { display: flex; gap: 1.25rem; }
-  .entete nav a { color: var(--discret); text-decoration: none; }
-  .entete nav a:hover, .entete nav a[aria-current='page'] { color: var(--texte); }
+  .entete nav a { color: var(--discret); text-decoration: none; transition: color 150ms ease; }
+  .entete nav a[aria-current='page'] { color: var(--texte); font-weight: 600; }
+  @media (hover: hover) and (pointer: fine) {
+    .entete nav a:hover { color: var(--texte); }
+  }
 
   .pied {
     display: flex;
