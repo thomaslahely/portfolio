@@ -54,7 +54,6 @@ const image = new URL('/og.png', Astro.site).href;
       <nav aria-label="Navigation principale">
         <!-- « / » final partout : sans lui, le serveur répond d'abord par une redirection 308 -->
         <a href="/projets/" aria-current={actif('/projets')}>Projets</a>
-        <a href="/notes/" aria-current={actif('/notes')}>Notes</a>
         <a href="/a-propos/" aria-current={actif('/a-propos')}>À propos</a>
       </nav>
     </header>
@@ -123,15 +122,18 @@ const image = new URL('/og.png', Astro.site).href;
     flex-direction: column;
     min-height: 100vh;
   }
+  /* Cadre large (72 rem ≈ 1150 px) : l'accueil et la liste des projets s'en servent sur plusieurs colonnes.
+     Le texte, lui, garde des lignes de moins de 80 caractères. */
   main {
     flex: 1;
     width: 100%;
-    max-width: 48rem;
+    max-width: 72rem;
     margin: 0 auto;
-    padding: 2.5rem 1.25rem 4rem;
+    padding: 2.5rem 1.5rem 4rem;
   }
-  /* Lignes de lecture < 80 caractères, même dans une colonne large */
   main p, main li { max-width: 68ch; }
+  /* Pages de lecture (À propos, un projet) : une colonne centrée dans le cadre */
+  .lecture { max-width: 44rem; margin-inline: auto; }
 
   a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
   @media (hover: hover) and (pointer: fine) {
@@ -155,10 +157,10 @@ const image = new URL('/og.png', Astro.site).href;
     gap: 0.5rem 1.5rem;
     align-items: baseline;
     justify-content: space-between;
-    max-width: 48rem;
+    max-width: 72rem;
     width: 100%;
     margin: 0 auto;
-    padding: 1.25rem 1.25rem 0;
+    padding: 1.25rem 1.5rem 0;
   }
   .logo { font-weight: 700; color: var(--texte); text-decoration: none; letter-spacing: -0.01em; }
   .entete nav { display: flex; gap: 1.25rem; }

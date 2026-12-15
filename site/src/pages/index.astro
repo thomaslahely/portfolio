@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import CarteProjet from '../components/CarteProjet.astro';
 import { projetsTries } from '../lib/projets';
 
-const projets = (await projetsTries()).slice(0, 4);
+const projets = (await projetsTries()).slice(0, 6);
 
 // Contenu tiré du CV (contenu/cv.md) : à garder cohérent avec lui.
 // Questions d'exemple : formulées comme celles d'un recruteur, à la 3e personne comme le reste du chat.
@@ -54,6 +54,7 @@ const experiences = [
 
 <Base>
   <section class="intro">
+    <div class="intro-texte">
     <p class="dispo entre">Stage de fin d'études en IA dès mars 2027</p>
     <h1 class="nom entre">Thomas Lahely</h1>
     <p class="accroche entre">
@@ -65,6 +66,11 @@ const experiences = [
       Au hackathon IA frugale, notre équipe a montré qu'un même calcul peut consommer jusqu'à 33 fois
       moins d'énergie.
     </p>
+    <p class="liens entre">
+      <a href="/a-propos/">Mon parcours</a>
+      <a href="#contact">Me contacter</a>
+    </p>
+    </div>
 
     <!-- L'assistant (Chat.astro) écoute ce formulaire et ces boutons : data-poser-question, data-question.
          Champ sans attribut name : si le script ne charge pas, la question ne part pas dans l'URL. -->
@@ -80,11 +86,6 @@ const experiences = [
         {questions.map((q) => <button type="button" data-question={q}>{q}</button>)}
       </div>
     </form>
-
-    <p class="liens entre">
-      <a href="/a-propos/">Mon parcours</a>
-      <a href="#contact">Me contacter</a>
-    </p>
   </section>
 
   <h2>Ce que je fais</h2>
@@ -103,6 +104,8 @@ const experiences = [
   </div>
   <p><a href="/projets/">Voir tous les projets</a></p>
 
+  <div class="duo">
+  <section>
   <h2>Expériences</h2>
   <ol class="parcours">
     {experiences.map((e) => (
@@ -116,7 +119,9 @@ const experiences = [
     ))}
   </ol>
   <p><a href="/a-propos/">Formation, compétences et parcours complet</a></p>
+  </section>
 
+  <section>
   <h2>Distinctions</h2>
   <ul class="distinctions">
     <li>
@@ -128,13 +133,17 @@ const experiences = [
       OSINT et analyse forensique.
     </li>
   </ul>
+  </section>
+  </div>
 
   <section class="contact" id="contact">
-    <h2>Me contacter</h2>
-    <p>
-      Vous proposez un stage de fin d'études en IA à partir de mars 2027 ?
-      Je serai ravi d'en discuter.
-    </p>
+    <div>
+      <h2>Me contacter</h2>
+      <p>
+        Vous proposez un stage de fin d'études en IA à partir de mars 2027 ?
+        Je serai ravi d'en discuter.
+      </p>
+    </div>
     <p class="actions">
       <a class="principal" href="mailto:thomasun59@gmail.com">M'écrire</a>
       <a href="https://www.linkedin.com/in/thomas-lahely-7a198336b/" rel="me">LinkedIn</a>
@@ -168,7 +177,7 @@ const experiences = [
   }
   .nom {
     margin: 1.1rem 0 0.9rem;
-    font-size: clamp(2.6rem, 9vw, 3.75rem);
+    font-size: clamp(2.6rem, 6.5vw, 4.5rem);
     line-height: 1.02;
     letter-spacing: -0.035em;
     font-weight: 750;
@@ -247,7 +256,7 @@ const experiences = [
     .demande-idees button:hover { background: var(--accent-pale); border-color: var(--accent); }
   }
 
-  .liens { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 1.25rem 0 0; }
+  .liens { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 1.5rem 0 0; }
 
   /* ---------- Sections ---------- */
   .domaines {
@@ -292,8 +301,26 @@ const experiences = [
   .contact p { color: var(--discret); }
   .actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1.25rem; }
 
+  .contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; }
+  .contact .actions { margin-bottom: 0.25rem; }
+
+  /* ---------- Largeur : une colonne sur mobile, puis on se sert de l'écran ---------- */
   @media (min-width: 640px) {
-    .domaines, .grille { grid-template-columns: 1fr 1fr; }
+    .domaines, .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 960px) {
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 3.5rem;
+      align-items: center;
+    }
+    .demande { margin-top: 0; }
+    .grille { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .duo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3.5rem; }
+  }
+  @media (min-width: 1100px) {
+    .domaines { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
   @media (max-width: 520px) {
     .parcours li { grid-template-columns: 1fr; }

@@ -15,4 +15,6 @@ const projets = await projetsTries();
 
 <style>
   .grille { display: grid; gap: 1rem; }
+  @media (min-width: 640px) { .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 960px) { .grille { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>

@@ -14,14 +14,9 @@ const projets = defineCollection({
   schema,
 });
 
-const notes = defineCollection({
-  loader: glob({ pattern: '*.md', base: '../contenu/notes' }),
-  schema,
-});
-
 const pages = defineCollection({
   loader: glob({ pattern: 'cv.md', base: '../contenu' }),
   schema,
 });
 
-export const collections = { projets, notes, pages };
+export const collections = { projets, pages };

@@ -7,7 +7,6 @@ Chaque fichier `.md` de ce dossier est indexé par `rag/indexer.py`
 
 - `cv.md` : parcours, formation, compétences
 - `projets/<slug>.md` : une page par projet
-- `notes/<slug>.md` : articles / notes techniques
 - `github/<depot>.md` : README récupérés par `rag/recup_github.py` (ne pas éditer à la main)
 
 ## En-tête (front matter)
