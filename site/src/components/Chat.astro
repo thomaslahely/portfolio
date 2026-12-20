@@ -41,6 +41,13 @@ const suggestions = [
 
 <script>
   const MAX_HISTORIQUE = 4;
+  // Sans nouvelles du serveur pendant ce délai (ni début de réponse, ni morceau suivant), on abandonne
+  // avec un message clair au lieu de laisser les « … » clignoter indéfiniment.
+  const DELAI_MAX_MS = 25_000;
+  // La conversation suit le visiteur de page en page dans le même onglet : cliquer sur une source citée
+  // ne l'efface plus. sessionStorage : propre à l'onglet, vidé à sa fermeture, jamais envoyé au serveur.
+  const CLE_CONVERSATION = 'lahely-chat-v1';
+  const MESSAGES_GARDES = 20;
 
   const bouton = document.getElementById('chat-ouvrir') as HTMLButtonElement;
   const panneau = document.getElementById('chat-panneau') as HTMLElement;
@@ -51,13 +58,27 @@ const suggestions = [
 
   let historique: { role: 'user' | 'assistant'; content: string }[] = [];
   let enCours = false;
+  // Élément qui avait le focus à l'ouverture : il le retrouve à la fermeture
+  let ouvreur: HTMLElement | null = null;
 
   function basculer(ouvert: boolean) {
+    if (ouvert && panneau.hidden) {
+      const actif = document.activeElement;
+      ouvreur = actif instanceof HTMLElement && actif !== document.body ? actif : null;
+    }
     panneau.hidden = !ouvert;
     bouton.hidden = ouvert;
     bouton.setAttribute('aria-expanded', String(ouvert));
-    if (ouvert) champ.focus();
-    else bouton.focus();
+    if (ouvert) {
+      fil.scrollTop = fil.scrollHeight; // conversation reprise d'une autre page : on montre la fin
+      champ.focus();
+    } else {
+      // Sur l'accueil, le bouton flottant est masqué tant que l'assistant de la page est visible :
+      // y renvoyer le focus le perdrait. On revient donc là d'où le chat a été ouvert.
+      const visible = (el: HTMLElement) => el.isConnected && (el.checkVisibility?.({ visibilityProperty: true, checkVisibilityCSS: true }) ?? true);
+      (ouvreur && visible(ouvreur) ? ouvreur : bouton).focus();
+      ouvreur = null;
+    }
   }
   bouton.addEventListener('click', () => basculer(true));
   fermer.addEventListener('click', () => basculer(false));
@@ -117,13 +138,38 @@ const suggestions = [
   // --- lecture du flux SSE -------------------------------------------------
   // EventSource ne sait faire que du GET : on lit le flux du fetch POST à la main.
   async function demander(question: string, bulle: HTMLElement) {
+    // Minuterie relancée à chaque morceau reçu : abort() coupe aussi bien l'attente que la lecture du flux
+    const controleur = new AbortController();
+    let minuterie = setTimeout(() => controleur.abort(), DELAI_MAX_MS);
+    const relancer = () => {
+      clearTimeout(minuterie);
+      minuterie = setTimeout(() => controleur.abort(), DELAI_MAX_MS);
+    };
+    try {
+      return await lireReponse(question, bulle, controleur.signal, relancer);
+    } catch (erreur) {
+      if (controleur.signal.aborted) {
+        throw new Error("L'assistant ne répond plus depuis 25 secondes. Réessayez dans un instant.");
+      }
+      // fetch rejette avec une TypeError (« Failed to fetch », en anglais) quand le réseau est coupé
+      if (erreur instanceof TypeError) {
+        throw new Error("Impossible de joindre l'assistant. Vérifiez votre connexion, puis réessayez.");
+      }
+      throw erreur;
+    } finally {
+      clearTimeout(minuterie);
+    }
+  }
+
+  async function lireReponse(question: string, bulle: HTMLElement, signal: AbortSignal, relancer: () => void) {
     const reponseHttp = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ question, historique: historique.slice(-MAX_HISTORIQUE) }),
+      signal,
     });
     if (!reponseHttp.ok || !reponseHttp.body) {
-      let message = 'Le chatbot est momentanément indisponible.';
+      let message = 'Le chatbot est momentanément indisponible. Réessayez dans quelques minutes.';
       try {
         const corps = await reponseHttp.json();
         if (typeof corps.detail === 'string') message = corps.detail; // 429, 503
@@ -137,6 +183,7 @@ const suggestions = [
     while (true) {
       const { value, done } = await lecteur.read();
       if (done) break;
+      relancer();
       tampon += value;
       // un événement SSE se termine par une ligne vide
       let fin;
@@ -166,22 +213,51 @@ const suggestions = [
     formulaire.querySelector('button')!.disabled = true;
     fil.querySelector('.chat-suggestions')?.remove();
 
+    // Pendant le flux, la bulle change à chaque morceau : aria-busy demande aux lecteurs d'écran
+    // d'attendre la fin pour annoncer la réponse entière, au lieu de chaque fragment.
+    fil.setAttribute('aria-busy', 'true');
     ajouterMessage('user', question);
     const bulle = ajouterMessage('assistant', '');
     bulle.classList.add('en-attente');
     try {
       const reponse = await demander(question, bulle);
       historique.push({ role: 'user', content: question }, { role: 'assistant', content: reponse });
+      sauvegarder();
     } catch (erreur) {
       bulle.classList.add('erreur');
       bulle.textContent = erreur instanceof Error ? erreur.message : 'Erreur inattendue.';
     } finally {
+      fil.removeAttribute('aria-busy');
       bulle.classList.remove('en-attente');
       enCours = false;
       formulaire.querySelector('button')!.disabled = false;
       champ.focus();
     }
   }
+
+  // --- conversation gardée d'une page à l'autre (même onglet) ---------------
+  function sauvegarder() {
+    try {
+      sessionStorage.setItem(CLE_CONVERSATION, JSON.stringify(historique.slice(-MESSAGES_GARDES)));
+    } catch {} // stockage refusé (navigation privée stricte) : le chat marche, sans mémoire
+  }
+  function restaurer() {
+    let sauve: unknown;
+    try {
+      sauve = JSON.parse(sessionStorage.getItem(CLE_CONVERSATION) ?? '[]');
+    } catch {
+      return;
+    }
+    if (!Array.isArray(sauve)) return;
+    for (const m of sauve) {
+      if ((m?.role !== 'user' && m?.role !== 'assistant') || typeof m.content !== 'string') continue;
+      historique.push({ role: m.role, content: m.content });
+      const bulle = ajouterMessage(m.role, m.content);
+      if (m.role === 'assistant') bulle.innerHTML = markdown(m.content); // markdown() échappe tout le HTML
+    }
+    if (historique.length) fil.querySelector('.chat-suggestions')?.remove();
+  }
+  restaurer();
 
   formulaire.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -285,14 +361,22 @@ const suggestions = [
     border-bottom: 1px solid var(--bordure);
   }
   .chat-entete span { display: block; color: var(--discret); font-size: 0.85rem; }
+  /* 44 × 44 px pour le doigt (22 × 24 avant) ; la marge négative garde la croix près du coin */
   .chat-fermer {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin: -0.55rem -0.75rem 0 0;
     border: none;
+    border-radius: 8px;
     background: none;
     color: var(--discret);
     font-size: 1.5rem;
     line-height: 1;
     cursor: pointer;
-    padding: 0 0.25rem;
+    padding: 0;
   }
 
   .chat-fil {
@@ -320,13 +404,14 @@ const suggestions = [
   .chat-fil :global(.chat-msg.en-attente:empty::after) { content: '…'; animation: clignote 1s infinite; }
   @keyframes clignote { 50% { opacity: 0.3; } }
 
-  .chat-suggestions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+  .chat-suggestions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
   .chat-suggestions button {
+    min-height: 44px;
     border: 1px solid var(--bordure);
     background: none;
     color: var(--accent);
     border-radius: 999px;
-    padding: 0.35rem 0.8rem;
+    padding: 0.45rem 0.9rem;
     font: inherit;
     font-size: 0.9rem;
     text-align: left;
@@ -334,6 +419,7 @@ const suggestions = [
   }
 
   .chat-form { display: flex; gap: 0.5rem; padding: 0.75rem 1rem 0.25rem; border-top: 1px solid var(--bordure); }
+  .chat-form input, .chat-form button { min-height: 44px; }
   .chat-form input {
     flex: 1;
     min-width: 0;
@@ -381,6 +467,7 @@ const suggestions = [
     .chat-bouton:active,
     .chat-form button:active:not(:disabled),
     .chat-suggestions button:active { transform: none; }
+    .chat-fil :global(.chat-msg.en-attente:empty::after) { animation: none; }
   }
   .chat-mention { margin: 0; padding: 0.25rem 1rem 0.6rem; color: var(--discret); font-size: 0.75rem; }
 

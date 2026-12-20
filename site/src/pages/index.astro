@@ -67,8 +67,8 @@ const experiences = [
       moins d'énergie.
     </p>
     <p class="liens entre">
-      <a href="/a-propos/">Mon parcours</a>
-      <a href="#contact">Me contacter</a>
+      <a class="lien-seul" href="/a-propos/">Mon parcours</a>
+      <a class="lien-seul" href="#contact">Me contacter</a>
     </p>
     </div>
 
@@ -102,7 +102,7 @@ const experiences = [
   <div class="grille">
     {projets.map((projet) => <CarteProjet projet={projet} niveau="h3" />)}
   </div>
-  <p><a href="/projets/">Voir tous les projets</a></p>
+  <p><a class="lien-seul" href="/projets/">Voir tous les projets</a></p>
 
   <div class="duo">
   <section>
@@ -118,7 +118,7 @@ const experiences = [
       </li>
     ))}
   </ol>
-  <p><a href="/a-propos/">Formation, compétences et parcours complet</a></p>
+  <p><a class="lien-seul" href="/a-propos/">Formation, compétences et parcours complet</a></p>
   </section>
 
   <section>
@@ -146,8 +146,8 @@ const experiences = [
     </div>
     <p class="actions">
       <a class="principal" href="mailto:thomasun59@gmail.com">M'écrire</a>
-      <a href="https://www.linkedin.com/in/thomas-lahely-7a198336b/" rel="me">LinkedIn</a>
-      <a href="https://github.com/thomaslahely" rel="me">GitHub</a>
+      <a class="lien-seul" href="https://www.linkedin.com/in/thomas-lahely-7a198336b/" rel="me">LinkedIn</a>
+      <a class="lien-seul" href="https://github.com/thomaslahely" rel="me">GitHub</a>
     </p>
   </section>
 </Base>
@@ -237,7 +237,8 @@ const experiences = [
   }
   .demande-idees { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem; }
   .demande-idees button {
-    padding: 0.35rem 0.8rem;
+    min-height: 44px; /* taille conseillée pour un doigt (36 px avant) */
+    padding: 0.45rem 0.9rem;
     border: 1px solid var(--bordure);
     border-radius: 999px;
     background: none;
@@ -256,7 +257,7 @@ const experiences = [
     .demande-idees button:hover { background: var(--accent-pale); border-color: var(--accent); }
   }
 
-  .liens { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 1.5rem 0 0; }
+  .liens { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 1rem 0 0; }
 
   /* ---------- Sections ---------- */
   .domaines {
@@ -299,7 +300,7 @@ const experiences = [
   }
   .contact h2 { margin-top: 1.25rem; }
   .contact p { color: var(--discret); }
-  .actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1.25rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-top: 1.25rem; }
 
   .contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; }
   .contact .actions { margin-bottom: 0.25rem; }

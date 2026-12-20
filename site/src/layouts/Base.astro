@@ -3,6 +3,9 @@ import Chat from '../components/Chat.astro';
 // Police auto-hébergée (fichiers servis depuis /_astro/, aucun appel à Google Fonts).
 // En production, la CSP doit autoriser font-src 'self' (Caddyfile) ; sinon : repli sur la police système.
 import '@fontsource-variable/schibsted-grotesk';
+// Même fichier que celui du @font-face ci-dessus (même empreinte, donc même adresse) : préchargé pour que
+// le texte s'affiche tout de suite dans la bonne police, sans changement de mise en page à son arrivée.
+import policeLatin from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
 
 interface Props {
   titre?: string;
@@ -31,6 +34,7 @@ const image = new URL('/og.png', Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <link rel="canonical" href={adresse} />
+    <link rel="preload" href={policeLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap.xml" />
     <title>{titrePage}</title>
@@ -49,6 +53,8 @@ const image = new URL('/og.png', Astro.site).href;
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
+    <!-- Premier élément atteint au clavier : saute l'en-tête. Invisible tant qu'il n'a pas le focus. -->
+    <a class="evitement" href="#contenu">Aller au contenu</a>
     <header class="entete">
       <a class="logo" href="/">Thomas Lahely</a>
       <nav aria-label="Navigation principale">
@@ -58,7 +64,7 @@ const image = new URL('/og.png', Astro.site).href;
       </nav>
     </header>
 
-    <main>
+    <main id="contenu">
       <slot />
     </main>
 
@@ -111,7 +117,12 @@ const image = new URL('/og.png', Astro.site).href;
   }
 
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* Le bouton « Poser une question » reste fixé en bas à droite : quand le clavier amène un lien
+       en bas de l'écran, le navigateur garde cette marge pour que le bouton ne le cache pas. */
+    scroll-padding-bottom: 5.5rem;
+  }
   body {
     margin: 0;
     background: var(--fond);
@@ -121,7 +132,31 @@ const image = new URL('/og.png', Astro.site).href;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    min-height: 100dvh; /* sur mobile, 100vh compte aussi la barre d'adresse qui se replie */
   }
+  /* Supprime le délai de double-tap des anciens navigateurs mobiles, sans bloquer le zoom à deux doigts */
+  a, button, input, label { touch-action: manipulation; }
+
+  /* Lien « Aller au contenu » : hors de l'écran, il descend quand le clavier l'atteint */
+  .evitement {
+    position: absolute;
+    left: 1rem;
+    top: 0.5rem;
+    z-index: 30;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--accent-texte);
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(calc(-100% - 1rem));
+  }
+  .evitement:focus { transform: none; }
+
+  /* Lien seul sur sa ligne (pas au fil d'une phrase) : zone de clic d'au moins 44 px de haut,
+     la taille conseillée pour un doigt. Les liens dans une phrase gardent leur hauteur de ligne. */
+  .lien-seul, .entete a, .pied a { display: inline-flex; align-items: center; min-height: 44px; }
+  .pied a { min-width: 44px; justify-content: center; } /* « Email » est un mot court */
   /* Cadre large (72 rem ≈ 1150 px) : l'accueil et la liste des projets s'en servent sur plusieurs colonnes.
      Le texte, lui, garde des lignes de moins de 80 caractères. */
   main {
@@ -145,6 +180,8 @@ const image = new URL('/og.png', Astro.site).href;
   h1 { font-size: 2.25rem; line-height: 1.15; margin: 0.5rem 0 1.25rem; letter-spacing: -0.02em; font-weight: 700; }
   h2 { font-size: 1.5rem; line-height: 1.25; margin: 3rem 0 0.75rem; letter-spacing: -0.01em; font-weight: 650; }
   h3 { font-size: 1.12rem; line-height: 1.3; margin: 1.75rem 0 0.35rem; font-weight: 650; }
+  /* Titres sur plusieurs lignes : des lignes de longueur proche plutôt qu'un mot seul en dernière ligne */
+  h1, h2, h3 { text-wrap: balance; }
   strong { font-weight: 650; }
   code { background: var(--code); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
   pre { background: var(--code); padding: 1rem; border-radius: 8px; overflow-x: auto; }
@@ -154,13 +191,13 @@ const image = new URL('/og.png', Astro.site).href;
   .entete {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
-    align-items: baseline;
+    gap: 0 1.5rem;
+    align-items: center;
     justify-content: space-between;
     max-width: 72rem;
     width: 100%;
     margin: 0 auto;
-    padding: 1.25rem 1.5rem 0;
+    padding: 0.75rem 1.5rem 0; /* les liens font 44 px de haut : le texte reste à la même place qu'avant */
   }
   .logo { font-weight: 700; color: var(--texte); text-decoration: none; letter-spacing: -0.01em; }
   .entete nav { display: flex; gap: 1.25rem; }
@@ -174,7 +211,7 @@ const image = new URL('/og.png', Astro.site).href;
     display: flex;
     justify-content: center;
     gap: 1.5rem;
-    padding: 2rem 1rem 6rem;
+    padding: 1.4rem 1rem 6rem;
     border-top: 1px solid var(--bordure);
     font-size: 0.95rem;
   }
