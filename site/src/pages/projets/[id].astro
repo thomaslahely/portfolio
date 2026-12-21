@@ -10,20 +10,20 @@ export async function getStaticPaths() {
 
 const { projet } = Astro.props;
 const etapes = [
-  ['59 PDF', 'Passages', 'Index E5', 'Recherche', 'Réponse locale'],
+  ['59 PDF', 'Passages', 'Indexation avec E5', 'Recherche', 'Réponse locale'],
   ['Trois solveurs', 'Cinq répétitions', 'Énergie médiane'],
-  ['Chant', 'Modèle quantifié', 'Identification sur ESP32'],
+  ['Chant', 'Modèle quantifié', 'Espèce reconnue sur ESP32'],
   ['German Credit', 'Classification', 'Explication SHAP'],
-  ['Simulations Abaqus', '11 descripteurs', 'Module de Young'],
-  ['Question', 'Recherche E5', '8 passages', 'Réponse sourcée']
+  ['Simulations Abaqus', '11 caractéristiques', 'Module de Young'],
+  ['Question', 'Recherche E5', '8 passages', 'Réponse avec sources']
 ];
 const illustration = fiches[projet.id]?.[3];
 const { Content } = await render(projet);
 ---
 
-<Base titre={titreCourt(projet)} description={resume(projet)} type="article">
+<Base titre={titreCourt(projet)} description={fiches[projet.id]?.[2] ?? resume(projet)} type="article">
   <div class="lecture">
-    <p class="retour"><a class="lien-seul" href="/projets/">← Tous les projets</a></p>
+    <p class="retour"><a class="lien-seul" href="/projets/">Tous les projets</a></p>
     {illustration !== undefined && <figure>
       <img src={`/figure-${illustration}.webp`} width="960" height="440" alt=""/>
       <ol aria-label="Étapes du projet">{etapes[illustration].map(texte=><li>{texte}</li>)}</ol>

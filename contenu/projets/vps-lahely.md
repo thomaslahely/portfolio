@@ -1,47 +1,24 @@
 ---
-titre: Projet — serveur personnel lahely.fr
+titre: Comment j’héberge lahely.fr
 url: /projets/vps-lahely
 ---
 
-# Serveur personnel lahely.fr
+# Comment j’héberge lahely.fr
 
-## Objectif du projet
+J’administre un serveur virtuel Ubuntu chez OVHcloud. Il héberge ce portfolio, [son assistant](/projets/chatbot-rag-portfolio/), le service de surveillance Uptime Kuma et le gestionnaire de mots de passe Vaultwarden.
 
-J’ai installé et j’administre mon propre serveur (VPS OVHcloud sous Ubuntu)
-pour apprendre l'administration système en conditions réelles. Ce serveur héberge
-le portfolio lahely.fr, ce chatbot, et plusieurs services auto-hébergés.
+## Pourquoi seul Caddy publie des ports sur Internet
 
-## Sécurisation du serveur
+En configurant Docker, j’ai découvert qu’un port publié par un conteneur pouvait contourner les règles du pare-feu ufw. J’ai donc réservé les ports publics 80 et 443 à Caddy.
 
-L'accès SSH se fait uniquement par clé : l'authentification par mot de passe et la
-connexion root sont désactivées. Le pare-feu ufw bloque tout le trafic entrant sauf
-SSH, HTTP et HTTPS. fail2ban bannit automatiquement les adresses qui multiplient les
-tentatives de connexion SSH. Les mises à jour de sécurité s'installent seules
-(unattended-upgrades), et une sauvegarde complète du serveur est faite chaque jour.
+Chaque service dispose de son propre conteneur et d’un fichier Docker Compose. Caddy transmet les requêtes aux services sur un réseau Docker commun et renouvelle les certificats HTTPS avec Let’s Encrypt. Un enregistrement DNS générique chez OVH couvre les sous-domaines de lahely.fr. J’ai activé DNSSEC sur le domaine.
 
-## Architecture Docker et reverse proxy Caddy
+## Accès et sauvegardes
 
-Chaque service tourne dans son propre conteneur Docker, décrit par un fichier
-Docker Compose. Tous les conteneurs partagent un réseau Docker commun. Caddy sert de
-reverse proxy : c'est le seul conteneur exposé sur Internet (ports 80 et 443), et il
-obtient et renouvelle automatiquement les certificats HTTPS Let's Encrypt.
-Grâce à un enregistrement DNS wildcard, publier un nouveau service sur un
-sous-domaine demande seulement trois lignes de configuration Caddy.
+J’ai limité les connexions SSH aux clés et désactivé la connexion directe du compte root. Le pare-feu ufw autorise SSH, HTTP et HTTPS. Fail2ban bloque les adresses qui accumulent les échecs de connexion.
 
-## Services hébergés
+Les mises à jour de sécurité s’installent automatiquement avec unattended-upgrades. OVHcloud sauvegarde le serveur chaque jour. J’ai fermé les inscriptions sur Vaultwarden.
 
-- Uptime Kuma : supervision de la disponibilité des sites.
-- Vaultwarden : gestionnaire de mots de passe compatible Bitwarden, avec inscriptions
-  fermées et 2FA.
-- Le chatbot RAG du portfolio (voir le projet « chatbot du portfolio »).
+## Mes vérifications
 
-## Ce que j’ai appris
-
-Le piège principal rencontré : les ports publiés par Docker contournent le pare-feu ufw.
-La règle adoptée est donc qu'aucun conteneur, à part Caddy, ne publie de port public.
-J’ai aussi appris à toujours valider une configuration avant de la recharger
-(`caddy validate`, `sshd -t`) et à vérifier chaque changement (curl, logs, dig).
-
-## Technologies
-
-Ubuntu, Docker, Docker Compose, Caddy, Let's Encrypt, ufw, fail2ban, DNS (OVH, DNSSEC).
+Avant de recharger une configuration, je vérifie sa syntaxe avec `caddy validate` ou `sshd -t`. Après chaque changement, je consulte les journaux et je teste les réponses HTTP et DNS avec `curl` et `dig`.

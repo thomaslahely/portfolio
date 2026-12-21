@@ -1,31 +1,19 @@
 ---
-titre: Projet — simulation multithreadée de fourmis en C (ncurses, pthread)
+titre: Une colonie de fourmis dans le terminal
 url: /projets/simulation-fourmis-c
 ---
 
-# Simulation multithreadée de fourmis en C
+# Une colonie de fourmis dans le terminal
 
 <!-- À COMPLÉTER : cours (système / programmation concurrente ?), année,
      difficultés rencontrées (synchronisation, interblocages…). -->
 
-## Résumé
+Dans cette simulation en C, chaque fourmi se déplace au hasard sur une grille. Un clic permet d’ajouter ou de retirer des fourmis et des obstacles pendant que la simulation tourne.
 
-Simulation interactive d'une colonie de fourmis dans une grille 2D, affichée dans le
-terminal. Chaque fourmi est un thread indépendant qui se déplace aléatoirement.
-Code source : [dépôt ncurses-fourmis-simulation](https://github.com/thomaslahely/ncurses-fourmis-simulation).
+## Un thread par fourmi
 
-## Programmation concurrente : un thread par fourmi
+Avec la bibliothèque POSIX `pthread`, je crée un thread pour chaque nouvelle fourmi. Ce thread se termine quand la fourmi disparaît. Comme toutes les fourmis partagent la grille, j’utilise des mutex pour éviter que plusieurs threads la modifient en même temps.
 
-J’ai utilisé la bibliothèque POSIX `pthread` : chaque fourmi ajoutée crée un
-thread, supprimé quand la fourmi disparaît. L'accès concurrent à la grille partagée
-est protégé par des mutex pour éviter les conflits entre threads.
+Sous Linux, la bibliothèque `ncurses` gère les clics de souris, l’affichage de la grille et les messages d’état.
 
-## Interface en mode texte avec ncurses
-
-L'interface est réalisée avec `ncurses` : affichage de la grille en temps réel, outils
-pour ajouter des fourmis ou des obstacles et supprimer des entités, interaction par
-clic de souris et messages d'état.
-
-## Technologies
-
-C, pthread (multithreading, mutex), ncurses, Linux.
+[Voir le code sur GitHub](https://github.com/thomaslahely/ncurses-fourmis-simulation)

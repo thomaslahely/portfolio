@@ -1,38 +1,23 @@
 ---
-titre: Projet TER — monitoring de la plateforme RemoteLabz (Prometheus, Grafana, Playwright)
+titre: Suivre les tests et les ressources de RemoteLabz
 url: /projets/monitoring-remotelabz
 ---
 
-# Monitoring de la plateforme RemoteLabz
+# Suivre les tests et les ressources de RemoteLabz
 
 <!-- À COMPLÉTER : année du TER, encadrant / équipe, ton rôle exact,
      ce que tu as appris, résultat (dashboards obtenus, problèmes détectés). -->
 
-## Résumé
+J’ai réuni dans Grafana les résultats des tests de RemoteLabz et les mesures de la machine qui l’héberge. On peut ainsi consulter la charge du serveur au moment où un test échoue.
 
-Dans le cadre d'un TER (travail d'étude et de recherche), j’ai contribué à
-RemoteLabz, une plateforme open source d'apprentissage pratique à distance qui permet
-aux enseignants de créer des environnements réseau simulés (QEMU, RabbitMQ, Docker)
-pour leurs étudiants. Son travail : mettre en place une stack d'observabilité qui
-surveille la machine hébergeant la plateforme et les résultats de ses tests automatisés.
-Code source : [dépôt ProjetTER](https://github.com/thomaslahely/ProjetTER).
+RemoteLabz permet aux enseignants de préparer des travaux pratiques de réseau à distance avec QEMU, RabbitMQ et Docker. J’y ai contribué dans le cadre d’un travail d’étude et de recherche.
 
-## Supervision système : Prometheus, Grafana, Node Exporter
+## Une mesure toutes les 15 secondes
 
-Node Exporter, lancé dans un conteneur Docker, expose les métriques de la machine
-virtuelle (CPU, mémoire, disque, réseau). Prometheus, installé comme service systemd,
-collecte ces métriques toutes les 15 secondes, et Grafana les affiche dans des tableaux
-de bord.
+Sur la machine virtuelle Linux, j’ai lancé Node Exporter dans un conteneur Docker. Toutes les 15 secondes, Prometheus relève les données du processeur, de la mémoire, du disque et du réseau. J’ai installé Prometheus comme service systemd.
 
-## Tests de bout en bout avec Playwright et exportateur de métriques
+## Les tests dans Grafana
 
-J’ai préparé des tests de bout en bout Playwright sur l'application, et écrit un
-exportateur de métriques personnalisé en Node.js (`metrics.js`, avec Express et
-prom-client) qui publie les résultats des tests au format Prometheus. Ce service est
-maintenu en fonctionnement par le gestionnaire de processus pm2. Les résultats des
-tests deviennent ainsi visibles dans Grafana, à côté des métriques système.
+J’ai écrit des tests de bout en bout avec Playwright. Pour afficher leurs résultats dans Grafana, j’ai développé un service Node.js qui les publie au format Prometheus. Le fichier `metrics.js` utilise Express et prom-client. Le gestionnaire de processus pm2 maintient ce service en fonctionnement.
 
-## Technologies
-
-Linux, Docker, Prometheus, Grafana, Node Exporter, systemd, Node.js, Express,
-prom-client, Playwright, pm2.
+[Voir le code sur GitHub](https://github.com/thomaslahely/ProjetTER)

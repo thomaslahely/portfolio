@@ -1,30 +1,22 @@
 ---
-titre: Projet — conception d'une base de données pour un cabinet de conseil (MCD, MPD)
+titre: Une base de données pour un cabinet de conseil
 url: /projets/base-de-donnees-cabinet-conseil
 ---
 
-# Conception d'une base de données pour un cabinet de conseil
+# Une base de données pour un cabinet de conseil
 
 <!-- À COMPLÉTER : année, seul ou en groupe, SGBD utilisé si implémentation. -->
 
-## Résumé
+Comment relier une candidature à une mission, à une entreprise et aux diplômes du candidat ? J’ai conçu une base de données relationnelle pour un cabinet qui place des candidats en entreprise, dans le cadre du cours Info505.
 
-Projet du cours Info505 « Analyse des bases de données » : conception complète d'une
-base de données relationnelle pour un cabinet de conseil qui place des candidats sur
-des missions en entreprise. Rapport rédigé en LaTeX.
-Code source : [dépôt ProjetBDCabinetConseil](https://github.com/thomaslahely/ProjetBDCabinetConseil).
+## Du modèle conceptuel aux tables
 
-## Modélisation : MCD et MPD
+Avec la méthode Merise, j’ai décrit les relations entre candidats, entreprises, missions, fonctions, diplômes, instituts, annonces et conventions. Ce modèle conceptuel de données, ou MCD, définit les informations à relier.
 
-Le modèle conceptuel de données (MCD) décrit les entités candidat, entreprise, mission,
-fonction, diplôme, institut, annonce et convention, ainsi que leurs relations. Le modèle
-physique de données (MPD) le traduit en tables, colonnes et contraintes d'intégrité.
+J’ai ensuite traduit ces relations en tables, colonnes et contraintes d’intégrité dans le modèle physique de données, ou MPD.
 
-## Normalisation et dépendances fonctionnelles
+## Éviter les doublons
 
-L'étude des dépendances fonctionnelles entre attributs sert à normaliser les tables,
-éviter les redondances et garantir l'intégrité des données.
+J’ai étudié les dépendances fonctionnelles entre les attributs pour normaliser les tables et limiter les répétitions. J’ai rédigé le rapport en LaTeX.
 
-## Technologies
-
-Modélisation Merise (MCD, MPD), bases de données relationnelles, normalisation, LaTeX.
+[Voir le code sur GitHub](https://github.com/thomaslahely/ProjetBDCabinetConseil)

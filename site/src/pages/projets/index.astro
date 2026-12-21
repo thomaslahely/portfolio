@@ -5,7 +5,7 @@ import { projetsTries, fiches } from '../../lib/projets';
 const projets = await projetsTries();
 const domaines = new Set(projets.map(p=>fiches[p.id]?.[0] ?? 'Autres'));
 ---
-<Base titre="Projets">
+<Base titre="Mes projets" description="Mes projets de recherche et de développement en intelligence artificielle, en simulation numérique et en informatique embarquée.">
   <h1>Projets</h1>
   <div hidden id="filtres" role="group" aria-label="Filtrer par domaine">
     {['Tous', ...domaines].map(d=><button aria-pressed={d==='Tous'}>{d}</button>)}

@@ -3,8 +3,8 @@
 // et lit la réponse en streaming (Server-Sent Events sur une requête POST).
 const suggestions = [
   "Quels projets d'IA Thomas a-t-il réalisés ?",
-  "Quelles sont ses compétences en admin système ?",
-  'Comment fonctionne ce chatbot ?',
+  "Comment Thomas héberge-t-il ce site ?",
+  'Comment choisissez-vous vos sources ?',
 ];
 ---
 
@@ -19,14 +19,14 @@ const suggestions = [
   <header class="chat-entete">
     <div>
       <strong>Assistant du portfolio</strong>
-      <span>Répond à partir des pages de ce site</span>
+      <span>Sources du portfolio et de GitHub</span>
     </div>
     <button id="chat-fermer" class="chat-fermer" aria-label="Fermer l'assistant">×</button>
   </header>
 
   <div id="chat-fil" class="chat-fil" aria-live="polite">
     <div class="chat-msg assistant">
-      <p>Bonjour ! Je réponds aux questions sur le parcours, les compétences et les projets de Thomas.</p>
+      <p>Que voulez-vous savoir sur les projets ou le parcours de Thomas ?</p>
     </div>
     <div class="chat-suggestions">
       {suggestions.map((s) => <button type="button" data-suggestion={s}>{s}</button>)}
@@ -39,7 +39,7 @@ const suggestions = [
            placeholder="Votre question…" required />
     <button type="submit">Envoyer</button>
   </form>
-  <p class="chat-mention">Réponses générées par IA, à vérifier sur les pages citées.</p>
+  <p class="chat-mention">L’IA peut se tromper. Consultez les sources pour vérifier la réponse.</p>
 </section>
 
 <script>
@@ -152,7 +152,7 @@ const suggestions = [
       return await lireReponse(question, bulle, controleur.signal, relancer);
     } catch (erreur) {
       if (controleur.signal.aborted) {
-        throw new Error("L'assistant ne répond plus depuis 25 secondes. Réessayez dans un instant.");
+        throw new Error("Aucune réponse depuis 25 secondes. Vous pouvez réessayer.");
       }
       // fetch rejette avec une TypeError (« Failed to fetch », en anglais) quand le réseau est coupé
       if (erreur instanceof TypeError) {
@@ -172,7 +172,7 @@ const suggestions = [
       signal,
     });
     if (!reponseHttp.ok || !reponseHttp.body) {
-      let message = 'Le chatbot est momentanément indisponible. Réessayez dans quelques minutes.';
+      let message = 'L’assistant est indisponible. Réessayez dans quelques minutes.';
       try {
         const corps = await reponseHttp.json();
         if (typeof corps.detail === 'string') message = corps.detail; // 429, 503
@@ -228,7 +228,7 @@ const suggestions = [
       sauvegarder();
     } catch (erreur) {
       bulle.classList.add('erreur');
-      bulle.textContent = erreur instanceof Error ? erreur.message : 'Erreur inattendue.';
+      bulle.textContent = erreur instanceof Error ? erreur.message : 'La réponse a été interrompue. Réessayez.';
     } finally {
       fil.removeAttribute('aria-busy');
       bulle.classList.remove('en-attente');

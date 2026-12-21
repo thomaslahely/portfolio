@@ -1,48 +1,26 @@
 ---
-titre: Projet — hackathon « IA frugale et efficiente », prix SEN-S
+titre: Prix SEN-S au hackathon IA frugale et efficiente
 url: /projets/hackathon-ia-frugale
 ---
 
-# Hackathon « IA frugale et efficiente », prix SEN-S
+# Prix SEN-S au hackathon IA frugale et efficiente
 
 <!-- Code : ~/Cours/MasterM2IA/eventfrugale/Hackathon-URCA-2026 (dépôt d'équipe, pas de lien public). -->
 
-## Résumé
+En changeant de méthode de calcul, nous avons pu **diviser par 33** la consommation d’énergie d’une simulation sans changer son résultat. Notre équipe a reçu le prix SEN-S à l’Université de Reims en décembre 2026.
 
-Lauréat du prix SEN-S au hackathon « IA frugale et efficiente » de l'Université de Reims
-(décembre 2026). En équipe, j’ai mesuré l'énergie et le CO₂ de trois façons de simuler
-la croissance d'une tumeur cérébrale : jusqu'à 33 fois moins d'énergie pour un résultat
-identique.
+## Un même calcul, trois méthodes
 
-## La question posée
+Nous avons simulé la croissance d’une tumeur cérébrale. L’équation de Fisher-KPP décrit la diffusion des cellules dans le tissu et leur prolifération.
 
-Comment estimer l'empreinte carbone de l'exécution d'un programme ? Le cas d'étude choisi
-par l'équipe est la croissance d'une tumeur cérébrale, modélisée par l'équation de
-Fisher-KPP (diffusion des cellules tumorales dans le tissu et prolifération).
+Pour la méthode des différences finies, nous avons testé deux versions du schéma de Crank-Nicolson. Dans la version optimisée, nous calculions la factorisation LU une seule fois et la réutilisions à chaque pas de temps.
 
-## Trois solveurs comparés
+Nous avons aussi testé des éléments finis P1 sur un maillage triangulaire et un réseau de neurones qui intègre les lois physiques, ou PINN. Pour ce dernier, nous avons mesuré séparément le coût de l’entraînement et celui des prédictions.
 
-- **Différences finies** (schéma de Crank-Nicolson), en version naïve et en version
-  optimisée (factorisation LU calculée une seule fois au lieu de résoudre le système à
-  chaque pas de temps).
-- **Éléments finis** P1 sur un maillage triangulaire, la méthode « réaliste » en santé.
-- **PINN** (réseau de neurones informé par la physique) avec la bibliothèque ScimBa : le
-  coût de l'entraînement et celui de l'utilisation du réseau sont mesurés séparément.
+## Comment nous avons mesuré l’énergie
 
-## Mesurer l'énergie et le CO₂
+Nous avons répété chaque essai cinq fois et retenu la médiane. Nous avons conservé la même graine aléatoire et le même nombre de threads pour tous les essais.
 
-L'équipe a comparé deux outils : CodeCarbon, qui estime l'énergie consommée et la convertit
-en émissions de CO₂ selon l'intensité carbone du réseau électrique, et Joule Profiler, qui
-mesure l'énergie consommée par le programme. Pour des mesures reproductibles : graine
-aléatoire fixée, 5 répétitions par mesure (on garde la médiane) et le même nombre de threads
-pour tous les algorithmes.
+Joule Profiler mesure l’énergie consommée par le programme. CodeCarbon estime cette consommation et les émissions de CO₂ associées en tenant compte du réseau électrique. Le facteur 33 correspond au plus grand écart de consommation observé dans nos essais.
 
-## Résultat
-
-Pour un résultat identique, la consommation d'énergie varie jusqu'à un facteur 33 selon
-l'algorithme et son implémentation : en calcul scientifique comme en IA, le choix de la
-méthode pèse directement sur l'empreinte carbone.
-
-## Technologies
-
-Python, NumPy, PyTorch, ScimBa, CodeCarbon, Joule Profiler, uv.
+Nous avons utilisé Python, NumPy, PyTorch, ScimBa et uv.

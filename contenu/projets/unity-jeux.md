@@ -1,32 +1,22 @@
 ---
-titre: Projet — travaux pratiques Unity (personnage, IA de poursuite, grues articulées)
+titre: Une poursuite et deux simulations de grues sous Unity
 url: /projets/unity-jeux
 ---
 
-# Travaux pratiques Unity
+# Une poursuite et deux simulations de grues sous Unity
 
 <!-- À COMPLÉTER : cours et année, captures d'écran ou vidéo à ajouter sur le site. -->
 
-## Résumé
+J’ai programmé en C# un personnage poursuivi par un ennemi, puis deux simulations de grues articulées. Ces trois exercices m’ont permis de travailler sur les commandes au clavier et la physique de Unity.
 
-Trois travaux pratiques réalisés pendant mes études avec le moteur de jeu Unity et le
-langage C# : contrôle d'un personnage poursuivi par un ennemi, puis deux simulations
-physiques de grues articulées.
-Code source : [dépôt Unity](https://github.com/thomaslahely/Unity).
+## La poursuite
 
-## Personnage et IA de poursuite
+Le joueur peut se déplacer, pivoter, courir et sauter au clavier. L’ennemi suit automatiquement le personnage.
 
-Contrôle clavier d'un personnage (déplacement, rotation, sprint, saut) et un ennemi
-qui poursuit automatiquement le joueur.
+## Les grues articulées
 
-## Simulation physique de grues
+J’ai utilisé le composant `ArticulationBody` pour simuler la rotation de la flèche, le déplacement du chariot et la montée ou la descente du moufle. Le joueur peut aussi changer de caméra et commander le grappin. La simulation détecte les objets.
 
-Les grues sont simulées avec les composants physiques `ArticulationBody` de Unity :
-rotation de la flèche, déplacement du chariot, montée et descente du moufle, grappin,
-détection d'objets et changement de caméra. Le troisième TP organise les commandes en
-architecture modulaire, avec une machine à états (enum) par type de mouvement et des
-axes d'entrée pour un contrôle progressif.
+Dans la seconde version, j’ai séparé les commandes par type de mouvement. Chaque mouvement possède sa propre machine à états, avec une énumération en C#. Les axes d’entrée permettent de doser les mouvements.
 
-## Technologies
-
-Unity, C#, moteur physique (ArticulationBody), machines à états.
+[Voir le code sur GitHub](https://github.com/thomaslahely/Unity)

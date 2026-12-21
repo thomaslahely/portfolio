@@ -1,39 +1,26 @@
 ---
-titre: Projet — prédiction des propriétés de fibres végétales par machine learning (laboratoire MATIM)
+titre: Prédire la rigidité des fibres végétales au MATIM
 url: /projets/recherche-matim-fibres-vegetales
 ---
 
-# Prédiction des propriétés de fibres végétales par machine learning (laboratoire MATIM)
-
-## Résumé
-
-Assistant de recherche au laboratoire MATIM de l'Université de Reims (avril – juin 2026),
-j’ai prédit le module de Young (la rigidité) de fibres végétales par apprentissage
-supervisé, à partir de simulations par éléments finis.
-
-## Des simulations par éléments finis comme données
-
-Les données d'apprentissage proviennent de simulations par éléments finis réalisées avec
-Abaqus. Chaque fibre simulée est décrite par 11 descripteurs, et le modèle apprend à prédire
-son module de Young à partir de ces descripteurs, sans relancer de simulation.
+# Prédire la rigidité des fibres végétales au MATIM
 
 <!-- À PRÉCISER : nombre de simulations, modèles essayés, meilleur score (R², erreur relative). -->
 
-## Réduction de dimension et problème inverse
-
-J’ai appliqué des méthodes de réduction de dimension aux descripteurs, puis résolu un
-problème inverse : remonter des propriétés recherchées vers les caractéristiques de la
-fibre qui les produisent.
-
 <!-- À VÉRIFIER : la phrase sur le problème inverse correspond-elle bien à ce que tu as fait ? -->
 
-## Des interfaces pour les chercheurs
+Peut-on estimer la rigidité d’une fibre végétale sans relancer une simulation par éléments finis à chaque essai ? J’ai travaillé sur cette question d’avril à juin 2026 comme assistant de recherche au laboratoire MATIM de l’Université de Reims.
 
-Pour que les chercheurs puissent utiliser les modèles sans écrire de code, j’ai
-développé deux interfaces de prédiction : une application web avec Streamlit et une
-application de bureau avec PyQt6.
+## Ce que le modèle apprend des simulations
 
-## Technologies
+Les simulations par éléments finis réalisées avec Abaqus m’ont fourni les données d’apprentissage. Pour chaque fibre simulée, je disposais de 11 caractéristiques et d’une mesure de sa rigidité, le module de Young.
 
-Python, apprentissage supervisé, réduction de dimension, simulation par éléments finis
-(Abaqus), Streamlit, PyQt6.
+J’ai entraîné des modèles d’apprentissage supervisé en Python pour prédire ce module à partir des 11 caractéristiques. J’ai aussi étudié comment réduire le nombre de variables.
+
+## Le problème inverse
+
+J’ai ensuite étudié la question dans l’autre sens. Si on fixe la rigidité souhaitée, quelles caractéristiques la fibre doit-elle avoir ?
+
+## Deux interfaces pour les chercheurs
+
+Pour permettre aux chercheurs de tester les modèles sans écrire de code, j’ai développé une application web avec Streamlit et une application de bureau avec PyQt6.

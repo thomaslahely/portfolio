@@ -1,32 +1,24 @@
 ---
-titre: Projet — jeu des allumettes sur Arduino avec IA Minimax
+titre: Les 21 allumettes sur Arduino
 url: /projets/jeu-allumettes-arduino
 ---
 
-# Jeu des allumettes sur Arduino avec IA Minimax
+# Les 21 allumettes sur Arduino
 
 <!-- À COMPLÉTER : contexte (cours ? projet perso ?), durée, ce que tu as appris. -->
 
-## Résumé
+J’ai programmé en C++ un adversaire qui joue aux 21 allumettes sur une carte Elegoo Mega 2560. À chaque tour, on retire une, deux ou trois allumettes. Qui prend la dernière perd.
 
-J’ai programmé en C++ le jeu des 21 allumettes sur une carte Arduino (Elegoo Mega
-2560), avec un écran LCD 16x2 et un clavier matriciel 4x4. Le joueur affronte
-l'ordinateur, qui joue grâce à l'algorithme Minimax.
-Code source : [dépôt jeu-allumettes-arduino](https://github.com/thomaslahely/jeu-allumettes-arduino).
+## Comment Minimax choisit son coup
 
-## Intelligence artificielle de jeu : algorithme Minimax
+L’algorithme Minimax explore les suites de coups possibles. Pour chaque coup de l’ordinateur, il tient compte de la meilleure réponse de son adversaire.
 
-L'ordinateur explore récursivement toutes les suites de coups possibles (prendre 1, 2
-ou 3 allumettes) en alternant un joueur qui maximise le score et un joueur qui le
-minimise. Il joue ainsi de façon optimale : il gagne toujours s'il commence, en laissant
-à l'adversaire un nombre d'allumettes égal à un multiple de 4 plus 1.
+Avec cinq allumettes, par exemple, le deuxième joueur peut toujours en laisser une. Si le premier en prend deux, le deuxième en prend deux aussi. Ensemble, ils en ont retiré quatre.
 
-## Électronique et systèmes embarqués
+La même stratégie fonctionne avec 21 allumettes. En jouant en second, on peut en laisser successivement 17, 13, 9, 5 puis 1 à son adversaire.
 
-J’ai réalisé le câblage sur breadboard (écran LCD, potentiomètre de contraste,
-clavier matriciel) et utilisé les bibliothèques Arduino `LiquidCrystal` et `Keypad`
-pour l'affichage et la saisie.
+## Le montage
 
-## Technologies
+J’ai câblé un écran LCD de deux lignes de 16 caractères, un potentiomètre de contraste et un clavier matriciel de 4 × 4 touches sur une plaque d’essai. Les bibliothèques Arduino `LiquidCrystal` et `Keypad` gèrent l’affichage et la saisie.
 
-C++, Arduino, électronique (LCD, clavier matriciel), algorithme Minimax.
+[Voir le code sur GitHub](https://github.com/thomaslahely/jeu-allumettes-arduino)

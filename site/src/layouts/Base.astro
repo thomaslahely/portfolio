@@ -14,11 +14,11 @@ interface Props {
   type?: 'website' | 'article';
 }
 const DESCRIPTION_DEFAUT =
-  "Portfolio de Thomas Lahely, étudiant en Master 2 Intelligence Artificielle, à la recherche d'un stage de fin d'études en IA à partir de mars 2027.";
+  "Je suis Thomas Lahely, étudiant en master 2 d’intelligence artificielle à Reims. Je cherche un stage de fin d’études à partir de mars 2027.";
 const { titre, type = 'website' } = Astro.props;
 // « || » et pas une valeur par défaut : un résumé vide ('') doit aussi retomber sur la description du site
 const description = Astro.props.description || DESCRIPTION_DEFAUT;
-const titrePage = titre ? `${titre} · Thomas Lahely` : 'Thomas Lahely · Portfolio';
+const titrePage = titre ? `${titre} · Thomas Lahely` : 'Thomas Lahely · Projets en intelligence artificielle';
 const chemin = Astro.url.pathname;
 const actif = (prefixe: string) => (chemin === prefixe || chemin.startsWith(prefixe + '/') ? 'page' : undefined);
 // Adresse officielle de la page : toujours https://lahely.fr/…, même vue depuis preview.lahely.fr.
@@ -49,7 +49,7 @@ const image = new URL('/og.png', Astro.site).href;
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Thomas Lahely, étudiant en Master 2 Intelligence Artificielle" />
+    <meta property="og:image:alt" content="Thomas Lahely, master 2 en intelligence artificielle à Reims" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
@@ -75,7 +75,7 @@ const image = new URL('/og.png', Astro.site).href;
     <footer class="pied">
       <a href="https://github.com/thomaslahely" rel="me">GitHub</a>
       <a href="https://www.linkedin.com/in/thomas-lahely-7a198336b/" rel="me">LinkedIn</a>
-      <a href="mailto:thomasun59@gmail.com">Email</a>
+      <a href="mailto:thomasun59@gmail.com">E-mail</a>
     </footer>
 
     <Chat />

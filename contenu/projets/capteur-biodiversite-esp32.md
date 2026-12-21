@@ -1,29 +1,16 @@
 ---
-titre: "Projet — IA embarquée : capteur autonome de biodiversité sur ESP32 (chants d'oiseaux)"
+titre: Reconnaître les oiseaux à leur chant sur un ESP32
 url: /projets/capteur-biodiversite-esp32
 ---
 
-# IA embarquée : capteur autonome de biodiversité sur ESP32 (chants d'oiseaux)
-
-## Résumé
-
-J’ai réalisé un projet d'IA embarquée (TinyML) : un capteur autonome qui reconnaît des
-chants d'oiseaux en temps réel, directement sur un microcontrôleur ESP32-S3, sans connexion réseau.
-
-## IA embarquée sur ESP32 : la classification audio sur le microcontrôleur
-
-Le modèle de classification audio a été conçu avec Edge Impulse, puis quantifié pour tenir
-dans la mémoire du microcontrôleur et s'y exécuter rapidement. Toute l'inférence se fait sur
-l'appareil : le microphone écoute, le modèle reconnaît l'espèce en temps réel.
+# Reconnaître les oiseaux à leur chant sur un ESP32
 
 <!-- À PRÉCISER : nombre d'espèces reconnues, précision mesurée, consommation / autonomie sur batterie. -->
 
-## Un capteur autonome hors réseau
+Mon capteur identifie les chants d’oiseaux en temps réel, même loin de toute connexion réseau. Le microphone capte le son et le microcontrôleur ESP32-S3 identifie l’espèce sur place.
 
-Le capteur fonctionne hors réseau : aucun enregistrement n'a besoin d'être envoyé à un
-serveur pour être classé. C'est adapté au suivi de la biodiversité sur le terrain, loin de
-toute connexion.
+## Faire tenir le modèle en mémoire
 
-## Technologies
+J’ai conçu le modèle de classification audio avec Edge Impulse. Pour réduire la place qu’il occupe en mémoire et accélérer les calculs, j’ai réduit la précision numérique de ses paramètres. Cette technique s’appelle la quantification.
 
-C++ (Arduino, ESP32-S3), Edge Impulse, TinyML, quantification de modèle, Python.
+Le capteur peut ainsi classer un enregistrement sans l’envoyer à un serveur. Pour ce projet d’IA embarquée, ou TinyML, j’ai utilisé Python et C++ avec Arduino.

@@ -8,82 +8,57 @@ url: /a-propos
 <!-- Rempli le 15/12/2026 à partir de ~/Downloads/CV_Thomas_LAHELY_Stage_IA.pdf (CV du 11/12/2026).
      Volontairement absents : numéro de téléphone, nom de l'encadrant du MATIM. -->
 
-## Présentation
+Je termine un master en informatique, parcours intelligence artificielle, à l’Université de Reims Champagne-Ardenne. Je cherche un stage de fin d’études en IA à partir de **début mars 2027**. [Écrivez-moi](mailto:thomasun59@gmail.com) pour en discuter.
 
-Je suis étudiant en Master 2 Intelligence Artificielle à l'Université de Reims
-Champagne-Ardenne. Je conçois des outils d'intelligence artificielle de bout en bout, de la
-donnée jusqu'au déploiement : un assistant documentaire (RAG) évalué sur des questions
-annotées, des modèles prédictifs interprétables servis par une API, et le serveur qui
-héberge ce portfolio.
+## Assistant de recherche au laboratoire MATIM
 
-## Recherche de stage
+D’avril à juin 2026, j’ai travaillé sur la [rigidité des fibres végétales](/projets/recherche-matim-fibres-vegetales/). J’ai utilisé les résultats de simulations par éléments finis sous Abaqus pour entraîner des modèles à prédire le module de Young d’une fibre à partir de 11 caractéristiques.
 
-Je recherche un stage de fin d'études en intelligence artificielle, à partir de
-début mars 2027. [Écrivez-moi](mailto:thomasun59@gmail.com) pour en discuter.
+J’ai aussi étudié la réduction du nombre de variables et le problème inverse. Pour que les chercheurs puissent essayer les modèles, j’ai développé deux interfaces avec Streamlit et PyQt6.
 
-## Formation
+## Chargé de middle office chez BforBank
 
-- Master Intelligence Artificielle (M2 en cours) — Université de Reims Champagne-Ardenne, depuis septembre 2025
-- Licence Informatique — Université de Reims Champagne-Ardenne, septembre 2021 – juin 2025
-- Classe préparatoire (CPGE) commerce — lycée Georges Clemenceau, Reims, 2020 – 2021
-- Baccalauréat ES — lycée Sacré-Cœur, Reims
+En juillet et août 2025, j’ai suivi les opérations monétiques et coordonné les échanges entre les services de BforBank à Paris La Défense.
 
-## Compétences techniques
+## Développeur mobile et web au LAB-I
 
-- **IA générative et RAG** : ingestion de documents, embeddings multilingues (E5), recherche
-  sémantique, évaluation (recall@k, seuil de refus)
-- **Machine learning et données** : Pandas, NumPy, scikit-learn, XGBoost, Keras/TensorFlow,
-  SHAP (interprétabilité), réduction de dimension
-- **Développement et déploiement** : FastAPI, Node.js/Express, React, React Native,
-  Streamlit, PyQt6, Git
-- **Bases de données** : PostgreSQL, SQL, PL/SQL (Oracle)
-- **Administration système** : Linux (Ubuntu), Docker et Docker Compose, Caddy, ufw,
-  fail2ban, SSH durci
-- **IA embarquée** : ESP32, Edge Impulse, TinyML
-- **Données géospatiales** : GeoPandas, Shapely, Folium
-- **Langages** : Python, C++, Java, SQL, C
+D’avril à juillet 2025, j’ai développé deux applications au LAB-I de l’Université de Reims. J’ai utilisé React Native et Expo pour la version mobile et React pour le web. J’ai créé une API REST avec Node.js et Express, reliée à PostgreSQL par Prisma.
 
-## Expérience : assistant de recherche au laboratoire MATIM (2026)
+## Serveur en événementiel
 
-D'avril à juin 2026, j’ai été assistant de recherche en machine learning et simulation
-par éléments finis au laboratoire MATIM de l'Université de Reims. J’ai prédit le module de
-Young de fibres végétales par apprentissage supervisé, à partir de simulations Abaqus
-décrites par 11 descripteurs, travaillé la réduction de dimension et la résolution d'un
-problème inverse, et développé des interfaces de prédiction avec Streamlit et PyQt6.
-Détails : [prédiction des propriétés de fibres végétales](/projets/recherche-matim-fibres-vegetales/).
-
-## Expérience : chargé de middle office chez BforBank (2025)
-
-En juillet et août 2025, j’ai été chargé de middle office au service Monétique de
-BforBank, à Paris La Défense : suivi des opérations monétiques et coordination entre les
-services.
-
-## Expérience : développeur mobile full stack au LAB-I (2025)
-
-D'avril à juillet 2025, au LAB-I de l'Université de Reims Champagne-Ardenne, j’ai
-développé une application mobile en React Native (Expo) et une application web en React.js,
-avec un backend Node.js/Express, une API REST et une base PostgreSQL (ORM Prisma).
-
-## Expérience : serveur en événementiel (2022 – 2026)
-
-De juillet 2022 à juin 2026, en parallèle de mes études, j’ai travaillé comme serveur en
-événementiel pour Marc Morel Traiteur et Philippet-Traiteur, à Reims.
+De juillet 2022 à juin 2026, j’ai travaillé en parallèle de mes études pour Marc Morel Traiteur et Philippet-Traiteur à Reims.
 
 ## Distinctions
 
-- **Lauréat du prix SEN-S** au hackathon « IA frugale et efficiente » de l'Université de
-  Reims (décembre 2026), en équipe : mesure de l'énergie et du CO₂ de trois solveurs d'un
-  modèle de croissance tumorale, jusqu'à 33 fois moins d'énergie pour un résultat identique.
-  Détails : [hackathon IA frugale](/projets/hackathon-ia-frugale/).
-- **3ᵉ place au HackSecuReims 2026**, compétition de cybersécurité de type CTF (40 équipes) :
-  épreuves d'OSINT et d'analyse forensique.
+En décembre 2026, mon équipe a remporté le **prix SEN-S** au [hackathon IA frugale et efficiente](/projets/hackathon-ia-frugale/) de l’Université de Reims. Nous avons mesuré l’énergie consommée par trois méthodes de simulation de la croissance d’une tumeur. Pour un même résultat, nous avons mesuré un écart de consommation allant jusqu’à un facteur 33.
 
-## Langues
+À **HackSecuReims 2026**, mon équipe a terminé troisième sur 40. Les épreuves de cette compétition de cybersécurité portaient notamment sur la recherche en sources ouvertes et l’analyse forensique.
 
-- Français : langue maternelle
-- Anglais : niveau C1
-- Allemand : notions
+## Formation
 
-## Centres d'intérêt
+- Depuis septembre 2025, master en informatique, parcours intelligence artificielle, à l’Université de Reims Champagne-Ardenne. Je suis en deuxième année.
+- De 2021 à 2025, licence d’informatique à l’Université de Reims Champagne-Ardenne.
+- De 2020 à 2021, classe préparatoire aux écoles de commerce au lycée Georges Clemenceau de Reims.
+- Baccalauréat économique et social au lycée Sacré-Cœur de Reims.
 
-Sudoku, escalade, lecture.
+## Compétences techniques
+
+Je programme en Python, C++, C et Java. Pour les bases de données, j’utilise SQL, PostgreSQL et PL/SQL sous Oracle.
+
+### Recherche documentaire et apprentissage automatique
+
+Pour mes [assistants documentaires](/projets/assistant-documentaire-rag/), je représente les textes avec le modèle multilingue E5. Je mesure le rappel de la recherche sémantique et je règle le seuil à partir duquel l’assistant refuse de répondre.
+
+Pour préparer les données et entraîner les modèles, j’utilise pandas, NumPy, scikit-learn, XGBoost, Keras et TensorFlow. J’ai utilisé SHAP pour [expliquer un score de crédit](/projets/credit-risk-scoring/).
+
+### Applications et hébergement
+
+Je développe des API avec FastAPI ou Express et je suis les modifications du code avec Git. J’administre [le serveur Ubuntu de ce site](/projets/vps-lahely/) avec Docker Compose, Caddy, ufw et Fail2ban. Je m’y connecte par clé SSH.
+
+### IA embarquée et données géographiques
+
+J’ai utilisé Edge Impulse pour faire fonctionner un [modèle de reconnaissance de chants d’oiseaux](/projets/capteur-biodiversite-esp32/) sur un ESP32-S3. Pour les données géographiques, je travaille avec GeoPandas, Shapely et Folium.
+
+## Langues et loisirs
+
+Le français est ma langue maternelle. J’ai un niveau C1 en anglais et des notions d’allemand. Je pratique l’escalade et j’aime lire et résoudre des sudokus.

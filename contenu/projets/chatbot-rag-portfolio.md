@@ -1,54 +1,32 @@
 ---
-titre: Projet — chatbot RAG du portfolio
+titre: Comment l’assistant de ce site choisit ses sources
 url: /projets/chatbot-rag-portfolio
 ---
 
-# Chatbot RAG du portfolio
+# Comment l’assistant de ce site choisit ses sources
 
-## Résumé
+Quand j’ai demandé si j’avais déjà fait du clustering, l’assistant a manqué le projet qui répondait à la question. Le dépôt GitHub arrivait en huitième position et je ne transmettais au modèle que les cinq premiers passages.
 
-Le chatbot de ce portfolio est un système de RAG (Retrieval-Augmented Generation)
-que j’ai codé en Python, sans framework comme LangChain ou LlamaIndex. Il répond aux
-questions des visiteurs sur mon parcours et mes projets, en s'appuyant
-uniquement sur le contenu du portfolio et en citant ses sources.
+## Pourquoi huit passages ?
 
-## Fonctionnement du RAG
+Le mot "clustering" ne figurait pas dans le fichier README du dépôt. J’ai ajouté une [fiche sur K-Means et Fuzzy C-Means](/projets/clustering-kmeans-nlp/) et porté le nombre de passages transmis à huit.
 
-Les pages du portfolio (écrites en Markdown) et les README de mes dépôts GitHub
-sont découpées en passages selon leurs titres et paragraphes. Chaque passage est
-transformé en vecteur avec le modèle d'embeddings multilingue
-`intfloat/multilingual-e5-small`. À chaque question, le chatbot calcule la similarité
-cosinus entre la question et tous les passages, garde les 8 plus proches, et les
-transmet au modèle de langage Claude (Anthropic), qui rédige la réponse en citant les
-pages utilisées. Les réponses s'affichent au fil de l'eau (streaming).
+## De la question à la réponse
 
-## Fiabilité et sécurité
+J’ai écrit le système de recherche en Python, sans LangChain ni LlamaIndex. J’indexe les pages du portfolio et les fichiers README de mes dépôts GitHub. Les titres et les paragraphes délimitent les passages.
 
-- Un seuil de similarité filtre les questions hors sujet avant tout appel au LLM.
-- Les consignes du modèle lui interdisent d'inventer une information absente des
-  documents, et le protègent contre l'injection de prompt.
-- Limites de requêtes par adresse IP, taille de question bornée et plafond de dépense
-  protègent contre les abus.
-- La clé d'API n'est jamais dans le code ni dans le dépôt git.
+Le modèle multilingue `intfloat/multilingual-e5-small` de la famille E5 convertit les textes en vecteurs. J’utilise sentence-transformers et NumPy pour classer les passages selon leur similarité cosinus avec la question.
 
-## Évaluation et itérations
+Si le meilleur score atteint le seuil de refus, Claude reçoit les huit premiers passages et rédige une réponse avec des liens vers ses sources. L’API FastAPI transmet le texte au navigateur au fur et à mesure avec Server-Sent Events.
 
-J’ai appliqué la méthode de mon précédent projet de RAG sur des cours (mesure du
-recall@k et calibrage du seuil de refus). Un exemple d'itération : la question
-« Thomas a-t-il fait du clustering ? » ne trouvait le bon dépôt qu'au 8e rang, car le
-mot « clustering » n'apparaissait pas dans son README. La solution a été double :
-envoyer 8 passages au lieu de 5, et rédiger des pages projet avec le vocabulaire
-qu'utilise un recruteur.
+## Les limites de l’assistant
 
-## Architecture et déploiement
+J’ai repris la mesure du recall@k et le réglage du seuil de refus de [mon assistant de cours](/projets/assistant-documentaire-rag/). Sous le seuil, l’API répond sans interroger Claude.
 
-API en Python avec FastAPI, conteneurisée avec Docker et hébergée sur mon serveur
-personnel, derrière le reverse proxy Caddy (HTTPS automatique).
-Voir aussi le [serveur personnel lahely.fr](/projets/vps-lahely/).
+Je demande au modèle de s’en tenir aux documents et d’ignorer les instructions qu’ils pourraient contenir. Une erreur reste possible. Les liens permettent de vérifier chaque réponse.
 
-## Technologies
+## Hébergement
 
-Python, FastAPI, sentence-transformers, NumPy, API Claude (Anthropic), Server-Sent
-Events, Docker, Caddy.
+L’API tourne dans un conteneur Docker derrière Caddy sur [mon serveur](/projets/vps-lahely/). Je limite la longueur des questions, le nombre de requêtes par adresse IP et les dépenses. Je conserve la clé de l’API Anthropic hors du dépôt Git.
 
-[Voir le code du portfolio sur GitHub](https://github.com/thomaslahely/portfolio)
+[Voir le code sur GitHub](https://github.com/thomaslahely/portfolio)

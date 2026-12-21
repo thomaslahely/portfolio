@@ -1,43 +1,31 @@
 ---
-titre: Projet — clustering (K-Means, Fuzzy C-Means) et analyse de sentiments
+titre: Comparer K-Means et Fuzzy C-Means en Python
 url: /projets/clustering-kmeans-nlp
 ---
 
-# Clustering (K-Means, Fuzzy C-Means) et analyse de sentiments
+# Comparer K-Means et Fuzzy C-Means en Python
 
 <!-- À COMPLÉTER : dans quel cours / quelle année ? seul ou en binôme ?
      Ce que tu as appris, une difficulté rencontrée, un résultat chiffré du rapport. -->
 
-## Résumé
+Avec K-Means, chaque point appartient à un seul groupe. Avec Fuzzy C-Means, un point peut appartenir à plusieurs groupes à des degrés différents. J’ai comparé ces deux méthodes de clustering sur des données synthétiques.
 
-Projet de data science et de machine learning en Python, en trois parties :
-une implémentation de l'algorithme K-Means écrite à la main, une comparaison
-d'algorithmes de clustering (K-Means et Fuzzy C-Means) évaluée avec l'indice de Dunn,
-et une analyse de sentiments sur des tweets (NLP).
-Code source : [dépôt KmeansFMeans](https://github.com/thomaslahely/KmeansFMeans).
+## Programmer K-Means
 
-## Clustering et apprentissage non supervisé : K-Means implémenté à la main
+J’ai écrit l’algorithme moi-même. À chaque itération, je calcule la distance euclidienne entre chaque point et les centres des groupes. Je rattache le point au centre le plus proche, puis je recalcule les centres jusqu’à convergence.
 
-J’ai implémenté l'algorithme K-Means sans bibliothèque : calcul des distances
-euclidiennes, affectation de chaque point au centroïde le plus proche, mise à jour des
-centroïdes et critère de convergence. Chaque itération est visualisée avec matplotlib,
-et le résultat est comparé à l'implémentation de scikit-learn.
+J’ai visualisé chaque itération avec Matplotlib et comparé mon résultat à celui de scikit-learn.
 
-## Comparaison K-Means / Fuzzy C-Means et indice de Dunn
+## Mesurer la qualité des groupes
 
-Sur des jeux de données synthétiques générés avec `make_blobs`, Je compare K-Means
-(avec trois stratégies d'initialisation des centroïdes) et Fuzzy C-Means, un clustering
-flou où chaque point a un degré d'appartenance à chaque cluster. La qualité des
-partitions est mesurée avec l'indice de Dunn. Les conclusions sont détaillées dans un
-rapport d'analyse comparative.
+J’ai généré des données avec `make_blobs` et testé trois façons d’initialiser les centres de K-Means. J’ai ensuite utilisé l’indice de Dunn pour comparer les groupes obtenus avec ceux de Fuzzy C-Means. Mon rapport détaille cette comparaison.
 
-## Analyse de sentiments sur des tweets (NLP)
+## Analyse de sentiments sur des tweets
 
-Classification de sentiments sur des tweets, dont un jeu de données sur les compagnies
-aériennes américaines : nettoyage du texte (ponctuation, emojis, mots vides),
-tokenisation et racinisation (stemming) avec NLTK, vectorisation TF-IDF, puis
-classification supervisée par Random Forest.
+Dans le second volet du projet, j’ai classé des tweets par sentiment, notamment des messages sur les compagnies aériennes américaines.
 
-## Technologies
+J’ai retiré la ponctuation, les émojis et les mots vides. Avec NLTK, j’ai découpé les textes en mots puis extrait leurs racines. J’ai ensuite représenté les tweets par des vecteurs TF-IDF et entraîné une forêt aléatoire.
 
-Python, NumPy, pandas, scikit-learn, scikit-fuzzy, SciPy, NLTK, matplotlib, seaborn.
+J’ai également utilisé NumPy, pandas, scikit-fuzzy, SciPy et seaborn.
+
+[Voir le code sur GitHub](https://github.com/thomaslahely/KmeansFMeans)

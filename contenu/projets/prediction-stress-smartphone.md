@@ -1,19 +1,13 @@
 ---
-titre: Projet — prédiction du stress et de la productivité à partir de données de smartphone
+titre: Estimer le stress et la productivité à partir de l’usage du téléphone
 url: /projets/prediction-stress-smartphone
 ---
 
-# Prédiction du stress et de la productivité
+# Estimer le stress et la productivité à partir de l’usage du téléphone
 
 <!-- À COMPLÉTER (le dépôt DataS n'a pas de README) : données utilisées, modèles testés,
      métriques obtenues, forme de l'application (Streamlit ? API ?), contexte. -->
 
-## Résumé
+À partir des données d’usage d’un smartphone, mon application estime le stress et la productivité de son utilisateur. J’ai développé ce modèle d’apprentissage automatique en Python.
 
-Application de machine learning en Python qui prédit le niveau de stress et la
-productivité d'une personne à partir de données d'usage de son smartphone.
-Code source : [dépôt DataS](https://github.com/thomaslahely/DataS).
-
-## Technologies
-
-Python, machine learning.
+[Voir le code sur GitHub](https://github.com/thomaslahely/DataS)

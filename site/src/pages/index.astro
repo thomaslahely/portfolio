@@ -8,19 +8,19 @@ const projets = (await projetsTries()).slice(0, 6);
 
 const experiences = [
   {
-    dates: 'Avr. – juin 2026',
-    poste: 'Assistant de recherche, machine learning et éléments finis',
+    dates: 'Avril à juin 2026',
+    poste: 'Assistant de recherche en apprentissage automatique',
     lieu: 'Laboratoire MATIM, Université de Reims',
     lien: '/projets/recherche-matim-fibres-vegetales/',
   },
   {
-    dates: 'Juil. – août 2025',
+    dates: 'Juillet et août 2025',
     poste: 'Chargé de middle office, service Monétique',
     lieu: 'BforBank, Paris La Défense',
   },
   {
-    dates: 'Avr. – juil. 2025',
-    poste: 'Développeur mobile full stack',
+    dates: 'Avril à juillet 2025',
+    poste: 'Développeur mobile et web',
     lieu: 'LAB-I, Université de Reims Champagne-Ardenne',
   },
 ];
@@ -31,8 +31,8 @@ const experiences = [
     <div>
       <p class="dispo">Stage de fin d’études dès mars 2027</p>
       <h1>Thomas Lahely</h1>
-      <p class="metier">Ingénieur IA en formation</p>
-      <p class="bio">En Master 2 à l’Université de Reims, je développe et j’évalue des modèles d’IA pour retrouver des documents, prédire la rigidité de fibres végétales ou reconnaître un chant d’oiseau.</p>
+      <p class="metier">Master 2 en intelligence artificielle</p>
+      <p class="bio">J’étudie à l’Université de Reims. Au laboratoire MATIM, j’ai entraîné des modèles à prédire la rigidité de fibres végétales à partir de simulations par éléments finis.</p>
       <div class="actions">
         <a class="action" download href="/Thomas-Lahely-CV.pdf">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
@@ -44,32 +44,32 @@ const experiences = [
     <div class="assistant">
       <Maillage />
       <form data-poser-question>
-        <input aria-label="Interroger mon assistant sur mon parcours" placeholder="Demandez à mon assistant…" maxlength="500" required pattern=".*\S.*"/>
+        <input aria-label="Interroger mon assistant sur mon parcours" placeholder="Interrogez mon assistant" maxlength="500" required pattern=".*\S.*"/>
         <button aria-label="Envoyer la question">↑</button>
       </form>
       <div class="exemples">
-        <button data-question="Quels projets d’IA générative Thomas a-t-il réalisés ?">Projets RAG</button>
-        <button data-question="Qu’a fait Thomas au laboratoire MATIM ?">Labo MATIM</button>
-        <a href="/projets/chatbot-rag-portfolio/">Fonctionnement</a>
+        <button data-question="Comment Thomas a-t-il évalué son assistant documentaire ?">Assistant de cours</button>
+        <button data-question="Qu’a fait Thomas au laboratoire MATIM ?">MATIM</button>
+        <a href="/projets/chatbot-rag-portfolio/">Comment ça marche ?</a>
       </div>
     </div>
   </section>
   <section class="resultats" aria-label="Résultats et distinctions">
-    <a href="/projets/assistant-documentaire-rag/"><strong>94,4 %</strong><span>Recall@5 sur 90 questions<br/>avec réponse dans le corpus</span></a>
-    <a href="/projets/hackathon-ia-frugale/"><strong>÷ 33</strong><span>Énergie consommée<br/>dans le meilleur cas</span></a>
-    <a href="/a-propos/#distinctions"><strong>3ᵉ / 40</strong><span>Classement par équipe<br/>à HackSecuReims 2026</span></a>
+    <a href="/projets/assistant-documentaire-rag/"><strong>94,4 %</strong><span>Rappel à cinq résultats<br/>sur 90 questions de cours</span></a>
+    <a href="/projets/hackathon-ia-frugale/"><strong>÷ 33</strong><span>Consommation d’énergie<br/>à résultat égal, au mieux</span></a>
+    <a href="/a-propos/#distinctions"><strong>3ᵉ / 40</strong><span>Place de mon équipe<br/>à HackSecuReims 2026</span></a>
   </section>
   <section>
-    <div class="ligne"><h2>Projets à la une</h2><a class="lien-seul" href="/projets/">Tous les projets →</a></div>
+    <div class="ligne"><h2>Projets à la une</h2><a class="lien-seul" href="/projets/">Tous les projets</a></div>
     <div class="grille">{projets.map(projet=><CarteProjet projet={projet} niveau="h3"/>)}</div>
   </section>
   <section>
-    <div class="ligne"><h2>Expériences</h2><a class="lien-seul" href="/a-propos/">Mon parcours →</a></div>
+    <div class="ligne"><h2>Expériences</h2><a class="lien-seul" href="/a-propos/">Mon parcours</a></div>
     {experiences.map(({dates,poste,lieu,lien})=><div class="poste"><span>{dates}</span><strong>{lien?<a href={lien}>{poste}</a>:poste}</strong><span>{lieu}</span></div>)}
   </section>
   <section id="contact">
     <h2>Me contacter</h2>
-    <p>Je cherche un stage de fin d’études en IA à partir de mars 2027.</p>
+    <p>Vous proposez un stage en IA à partir de mars 2027 ? Écrivez-moi pour en discuter.</p>
     <div class="actions"><a id="mail" href="mailto:thomasun59@gmail.com">thomasun59@gmail.com</a><button hidden id="copier" aria-live="polite">Copier l’adresse</button></div>
   </section>
 </Base>

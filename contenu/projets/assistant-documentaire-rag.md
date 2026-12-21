@@ -1,45 +1,30 @@
 ---
-titre: Projet — assistant documentaire local (RAG) sur des cours
+titre: Un assistant pour interroger mes 59 PDF de cours
 url: /projets/assistant-documentaire-rag
 ---
 
-# Assistant documentaire local (RAG) sur des cours
+# Un assistant pour interroger mes 59 PDF de cours
 
 <!-- Code : ~/Cours/MasterM2IA/rag-cours (pas de dépôt public). -->
 
-## Résumé
-
-J’ai construit un assistant qui interroge 59 PDF de cours sans envoyer les documents à un service externe. Pour 85 des 90 questions avec réponse, au moins un des cinq premiers passages provient d’un document attendu.
-
-## Pipeline du RAG
-
-J’ai construit toute la chaîne du RAG (Retrieval-Augmented Generation) en Python :
-ingestion des PDF, découpage en passages, index vectoriel multilingue avec le modèle
-d'embeddings E5 (`intfloat/multilingual-e5-small`, via sentence-transformers), recherche
-sémantique, puis génération de la réponse par un modèle de langage exécuté en local, sans
-envoyer les documents à un service externe.
-
 <!-- À PRÉCISER : quel modèle de génération local (nom, taille, outil : Ollama, llama.cpp, MLX…) ? -->
 
-## Évaluation du moteur de recherche
+J’ai développé un assistant qui cherche la réponse à une question dans mes cours. La recherche et la génération du texte se font sur mon ordinateur. Les PDF restent donc sur ma machine.
 
-J’ai annoté 100 questions. Pour 90 d’entre elles, j’ai indiqué les documents qui contiennent la réponse. Les 10 autres servent à vérifier si l’assistant sait refuser une question hors corpus.
+## Comment l’assistant retrouve un passage
 
-Je classe les passages par similarité avec la question, puis je vérifie le document d’origine de chacun des cinq premiers passages. Le moteur retrouve au moins un document attendu pour **85 questions sur 90**, soit **94,4 % de recall@5**.
+J’ai découpé les PDF en passages. En Python, j’utilise sentence-transformers et le modèle multilingue `intfloat/multilingual-e5-small` pour représenter chaque passage et chaque question par un vecteur.
 
-Cette mesure évalue la sélection des documents. Un passage issu du bon PDF peut être trop vague pour répondre. Il faut donc évaluer séparément la précision du passage et la qualité de la réponse générée.
+Je compare ces vecteurs avec NumPy. Le modèle de langage reçoit les passages les plus proches de la question pour rédiger sa réponse. C’est le principe de la génération augmentée par la recherche, ou RAG.
 
-## Savoir ne pas répondre : le seuil de refus
+## Ce que mesurent les 94,4 %
 
-Un seuil de similarité, calibré grâce à l'évaluation, fait refuser la question quand aucun
-passage n'est assez proche : l'assistant ne répond pas sans source.
+J’ai annoté 100 questions. Pour 90 d’entre elles, j’ai indiqué quels PDF contenaient la réponse. Pour les 10 autres, j’attendais que l’assistant refuse de répondre.
 
-## Suite du projet
+Pour **85 questions sur 90**, au moins un des cinq premiers passages venait d’un PDF attendu. Cela donne un rappel à cinq résultats, ou recall@5, de **94,4 %**.
 
-La même méthode (embeddings E5, mesure du recall@k, seuil de refus) a ensuite servi pour le
-[chatbot de ce portfolio](/projets/chatbot-rag-portfolio/).
+Le moteur peut retrouver le bon PDF et se tromper de chapitre. Pour évaluer la réponse, il faut encore vérifier le passage retenu et ce que le modèle en a fait.
 
-## Technologies
+## Quand l’assistant s’abstient
 
-Python, sentence-transformers, embeddings multilingues E5, NumPy, recherche vectorielle,
-évaluation recall@k, modèle de langage local.
+J’ai fixé un seuil de similarité à partir de ces essais. Si aucun passage ne l’atteint, l’assistant refuse de répondre. J’ai repris cette méthode pour [l’assistant de ce site](/projets/chatbot-rag-portfolio/).

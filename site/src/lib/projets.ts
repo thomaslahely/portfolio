@@ -4,21 +4,21 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 // Les 6 premiers sont affichés sur la page d'accueil (« Projets à la une »).
 // Domaine, titre de carte, description courte et illustration facultative.
 export const fiches: Record<string, [string,string,string,number?]> = {
-  'assistant-documentaire-rag': ['IA générative','Assistant documentaire local','Retrouver la source d’une réponse parmi 59 PDF de cours avec E5.',0],
-  'hackathon-ia-frugale': ['Recherche','IA frugale, prix SEN-S','Mesurer l’énergie nécessaire pour simuler la croissance d’une tumeur.',1],
-  'capteur-biodiversite-esp32': ['Embarqué','Reconnaissance de chants d’oiseaux','Identifier des oiseaux hors ligne sur un microcontrôleur ESP32-S3.',2],
-  'credit-risk-scoring': ['Machine learning','Risque de crédit','Expliquer chaque prédiction du modèle avec SHAP et la servir via FastAPI.',3],
-  'recherche-matim-fibres-vegetales': ['Recherche','Fibres végétales au MATIM','Prédire la rigidité d’une fibre à partir de onze caractéristiques.',4],
-  'chatbot-rag-portfolio': ['IA générative','L’assistant de ce site','Sélectionner les passages utiles et citer les sources au fil de la réponse.',5],
-  'vps-lahely': ['Développement','Mon serveur lahely.fr','Héberger mes services avec Docker et Caddy sur Ubuntu.'],
-  'clustering-kmeans-nlp': ['Machine learning','K-Means et Fuzzy C-Means','Comparer deux méthodes de regroupement et mesurer la qualité des groupes.'],
-  'monitoring-remotelabz': ['Développement','Supervision de RemoteLabz','Surveiller une plateforme de travaux pratiques et ses tests automatisés.'],
-  'prediction-stress-smartphone': ['Machine learning','Stress et smartphone','Étudier les liens entre usage du téléphone, stress et productivité.'],
-  'jeu-allumettes-arduino': ['Embarqué','Les 21 allumettes','Programmer un adversaire sur Arduino et câbler son interface.'],
-  'base-de-donnees-cabinet-conseil': ['Développement','Base de données de conseil','Modéliser les données d’un cabinet avec Merise.'],
-  'olympique-laravel': ['Développement','Olympique','Développer une application web avec Laravel.'],
-  'unity-jeux': ['Développement','Jeux sous Unity','Explorer les mécanismes de jeu en C# à travers trois réalisations.'],
-  'simulation-fourmis-c': ['Développement','Colonie de fourmis','Simuler des fourmis en C avec un thread par insecte.'],
+  'assistant-documentaire-rag': ['IA générative', 'Mes cours en 59 PDF', 'Mon assistant répond à mes questions sans envoyer mes cours à un service externe.', 0],
+  'hackathon-ia-frugale': ['Recherche', 'Prix SEN-S en IA frugale', 'Nous avons comparé l’énergie consommée par trois méthodes de simulation de la croissance d’une tumeur.', 1],
+  'capteur-biodiversite-esp32': ['Embarqué', 'À quel oiseau appartient ce chant ?', 'Mon capteur reconnaît les chants sur un ESP32-S3, même sans connexion réseau.', 2],
+  'credit-risk-scoring': ['Machine learning', 'Risque de crédit', 'Quelle part du score vient du montant du prêt ou de sa durée ? J’utilise SHAP pour le mesurer.', 3],
+  'recherche-matim-fibres-vegetales': ['Recherche', 'Fibres végétales au MATIM', 'J’ai entraîné un modèle à prédire la rigidité des fibres à partir de simulations par éléments finis.', 4],
+  'chatbot-rag-portfolio': ['IA générative', 'L’assistant de ce site', 'Une question sur le clustering m’a fait revoir la façon dont l’assistant choisit ses sources.', 5],
+  'vps-lahely': ['Développement', 'Mon serveur lahely.fr', 'J’héberge ce site sur Ubuntu. Parmi mes conteneurs Docker, seul Caddy publie des ports sur Internet.'],
+  'clustering-kmeans-nlp': ['Machine learning', 'K-Means et Fuzzy C-Means', 'J’ai programmé K-Means puis comparé les groupes obtenus avec ceux de Fuzzy C-Means.'],
+  'monitoring-remotelabz': ['Développement', 'Supervision de RemoteLabz', 'Dans Grafana, je peux consulter la charge du serveur au moment où un test Playwright échoue.'],
+  'prediction-stress-smartphone': ['Machine learning', 'Stress et usage du téléphone', 'Mon application estime le stress et la productivité à partir des données d’usage d’un smartphone.'],
+  'jeu-allumettes-arduino': ['Embarqué', 'Les 21 allumettes sur Arduino', 'Il faut laisser la dernière allumette à son adversaire. Mon programme choisit ses coups avec Minimax.'],
+  'base-de-donnees-cabinet-conseil': ['Développement', 'Les missions d’un cabinet de conseil', 'J’ai conçu une base de données qui relie les candidats aux missions proposées par les entreprises.'],
+  'olympique-laravel': ['Développement', 'Olympique', 'J’ai développé cette application web en PHP avec Laravel.'],
+  'unity-jeux': ['Développement', 'Deux grues sous Unity', 'J’ai simulé les mouvements de grues articulées et programmé une poursuite en C#.'],
+  'simulation-fourmis-c': ['Développement', 'Des fourmis dans le terminal', 'Chaque fourmi a son propre thread. Toutes partagent la même grille.'],
 };
 const ORDRE = Object.keys(fiches);
 export async function projetsTries() {
@@ -30,23 +30,18 @@ export async function projetsTries() {
   return projets.sort((a, b) => rang(a.id) - rang(b.id) || a.id.localeCompare(b.id));
 }
 
-/** « Projet — serveur personnel lahely.fr » → « Serveur personnel lahely.fr » */
 export function titreCourt(projet: CollectionEntry<'projets'>) {
-  const titre = projet.data.titre.replace(/^Projet( TER)?\s+—\s+/, '');
-  return titre.charAt(0).toUpperCase() + titre.slice(1);
+  return projet.data.titre;
 }
 
-/** Premier paragraphe de la section « Résumé » (ou de la page), sans Markdown. */
+/** Premier paragraphe après le titre, sans les notes privées ni les balises Markdown. */
 export function resume(projet: CollectionEntry<'projets'>) {
   const corps = (projet.body ?? '').replace(/<!--[\s\S]*?-->/g, '');
-  // sans section « Résumé » : le texte qui suit le premier titre ## (la ligne du titre est retirée avec lui)
-  const section = corps.split(/^##\s+Résumé\s*$/m)[1] ?? corps.split(/^##\s+.*$/m)[1] ?? '';
-  const paragraphe = section.trim().split(/\n\s*\n/)[0] ?? '';
-  return paragraphe
-    .split('\n')
-    .filter((ligne) => !ligne.startsWith('Code source'))
-    .join(' ')
+  return corps
+    .replace(/^#{1,2} .+$/gm, '')
+    .trim()
+    .split(/\n\s*\n/)[0]
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
     .replace(/[`*]/g, '')
-    .trim();
+    .replace(/\s+/g, ' ');
 }
