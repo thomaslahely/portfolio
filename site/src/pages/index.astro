@@ -1,4 +1,5 @@
 ---
+import Maillage from '../components/Maillage.astro';
 import Base from '../layouts/Base.astro';
 import CarteProjet from '../components/CarteProjet.astro';
 import { projetsTries } from '../lib/projets';
@@ -41,7 +42,7 @@ const experiences = [
       </div>
     </div>
     <div class="assistant">
-      <img src="/relief.webp" alt="" width="1380" height="640" fetchpriority="high"/>
+      <Maillage />
       <form data-poser-question>
         <input aria-label="Interroger mon assistant sur mon parcours" placeholder="Demandez à mon assistant…" maxlength="500" required pattern=".*\S.*"/>
         <button aria-label="Envoyer la question">↑</button>
@@ -83,7 +84,6 @@ const experiences = [
   .bio { margin:1rem 0 1.65rem; max-width:32rem; color:var(--discret); line-height:1.65; }
   .actions,.exemples,.ligne,form {display:flex; align-items:center; flex-wrap:wrap; gap:.6rem 1.35rem;}
   .actions a:not(.action) {color:var(--texte);font-size:1rem;}
-  img {width:100%;height:auto;display:block;}
   form { background:var(--surface); border:1px solid color-mix(in srgb,var(--accent) 32%,var(--bordure)); border-radius:1rem; padding:.55rem; flex-wrap:nowrap; gap:0; }
   form:focus-within { border-color:var(--accent); }
   input { flex:1; min-width:0; font:inherit; font-size:1rem; color:inherit; background:none; border:none; padding:.5rem; }
@@ -109,7 +109,6 @@ const experiences = [
   @media(max-width:54rem){
     .intro,.poste {grid-template-columns:1fr; gap:.5rem;}
     .intro {max-width:36rem; margin:auto; padding-bottom:2rem;}
-    .assistant img { height:10rem; object-fit:contain; }
     h1 {font-size:clamp(2.4rem,11vw,4rem);}
     .bio {font-size:1rem;}
     .actions {gap:.4rem 1rem;}
@@ -121,7 +120,6 @@ const experiences = [
     .ligne {margin:2rem 0 1rem;}
     .exemples { gap:0 .7rem; font-size:.8rem; }
   }
-  :global(html[data-theme="light"]) .assistant img { filter:brightness(.58) saturate(1.5); }
   @media(max-width:25rem){
     .actions .action {padding:.72rem .8rem; font-size:.89rem;}
     .actions a:not(.action) {font-size:.9rem;}
