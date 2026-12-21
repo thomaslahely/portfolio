@@ -55,8 +55,9 @@ const experiences = [
     </div>
   </section>
   <section class="resultats" aria-label="Résultats et distinctions">
-    <a href="/projets/assistant-documentaire-rag/"><strong>94,4 %</strong><span>Rappel à cinq résultats<br/>sur 90 questions de cours</span></a>
+    <a href="/projets/assistant-documentaire-rag/"><strong>94,4 %</strong><span>Rappel à cinq résultats<br/>sur 90 questions</span></a>
     <a href="/projets/hackathon-ia-frugale/"><strong>÷ 33</strong><span>Consommation d’énergie<br/>à résultat égal, au mieux</span></a>
+    <a href="/projets/hackathon-ia-frugale/"><strong>1ᵉʳ</strong><span>Prix SEN-S<br/>Hackathon IA frugale</span></a>
     <a href="/a-propos/#distinctions"><strong>3ᵉ / 40</strong><span>Place de mon équipe<br/>à HackSecuReims 2026</span></a>
   </section>
   <section>
@@ -93,9 +94,9 @@ const experiences = [
   .exemples { font-size:.86rem; gap:0 1.15rem; color:var(--discret); margin-top:.4rem; justify-content:center; }
   .exemples a { display:flex; align-items:center; min-height:44px; color:inherit; }
   .exemples button:hover { color:var(--accent); }
-  .resultats { grid-template-columns:repeat(3,1fr); border-block:1px solid var(--bordure); padding:1.8rem 0; gap:1rem; }
+  .resultats { grid-template-columns:repeat(4,1fr); border-block:1px solid var(--bordure); padding:1.8rem 0; gap:1rem; }
   .resultats a { display:flex; align-items:center; justify-content:center; gap:1rem; text-decoration:none; }
-  .resultats strong {font-size:clamp(2rem,3vw,2.65rem); letter-spacing:-.06em; white-space:nowrap; }
+  .resultats strong {font-size:clamp(2rem,2.75vw,2.4rem); letter-spacing:-.06em; white-space:nowrap; }
   .resultats span { color:var(--discret); font-size:.9rem; line-height:1.45; }
   .resultats a:hover span {color:var(--texte)}
   .ligne { margin:3.3rem 0 1.6rem; justify-content:space-between; }
@@ -105,8 +106,9 @@ const experiences = [
   .poste span,#contact p { color:var(--discret); }
   #contact { margin:4rem 0; }
   #contact p { margin:1rem 0; }
-  @media(max-width:65rem){ .resultats a {flex-direction:column; gap:0;text-align:center;} }
+  @media(max-width:75rem){ .resultats a {flex-direction:column; gap:0;text-align:center;} }
   @media(max-width:54rem){
+    .resultats {grid-template-columns:repeat(2,1fr);}
     .intro,.poste {grid-template-columns:1fr; gap:.5rem;}
     .intro {max-width:36rem; margin:auto; padding-bottom:2rem;}
     h1 {font-size:clamp(2.4rem,11vw,4rem);}
