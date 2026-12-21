@@ -3,7 +3,7 @@ titre: Projet — Credit Risk Scoring, un modèle de risque de crédit interpré
 url: /projets/credit-risk-scoring
 ---
 
-# Projet — Credit Risk Scoring, un modèle de risque de crédit interprétable
+# Credit Risk Scoring, un modèle de risque de crédit interprétable
 
 ## Résumé
 
@@ -12,7 +12,7 @@ chacune de ses prédictions avec SHAP et répond en temps réel grâce à une AP
 
 ## Données et modèles comparés
 
-Sur le jeu de données German Credit, Thomas a comparé trois modèles de classification :
+Sur le jeu de données German Credit, j’ai comparé trois modèles de classification :
 la régression logistique, la forêt aléatoire (Random Forest) et XGBoost (gradient boosting).
 
 <!-- À PRÉCISER : métrique de comparaison (AUC, F1, coût des erreurs…), scores obtenus, modèle retenu et pourquoi. -->

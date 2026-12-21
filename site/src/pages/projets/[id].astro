@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { resume, titreCourt } from '../../lib/projets';
+import { fiches, resume, titreCourt } from '../../lib/projets';
 
 export async function getStaticPaths() {
   const projets = await getCollection('projets');
@@ -9,12 +9,25 @@ export async function getStaticPaths() {
 }
 
 const { projet } = Astro.props;
+const etapes = [
+  ['59 PDF', 'Passages', 'Index E5', 'Recherche', 'Réponse locale'],
+  ['Trois solveurs', 'Cinq répétitions', 'Énergie médiane'],
+  ['Chant', 'Modèle quantifié', 'Identification sur ESP32'],
+  ['German Credit', 'Classification', 'Explication SHAP'],
+  ['Simulations Abaqus', '11 descripteurs', 'Module de Young'],
+  ['Question', 'Recherche E5', '8 passages', 'Réponse sourcée']
+];
+const illustration = fiches[projet.id]?.[3];
 const { Content } = await render(projet);
 ---
 
 <Base titre={titreCourt(projet)} description={resume(projet)} type="article">
   <div class="lecture">
     <p class="retour"><a class="lien-seul" href="/projets/">← Tous les projets</a></p>
+    {illustration !== undefined && <figure>
+      <img src={`/figure-${illustration}.webp`} width="960" height="440" alt=""/>
+      <ol aria-label="Étapes du projet">{etapes[illustration].map(texte=><li>{texte}</li>)}</ol>
+    </figure>}
     <article>
       <Content />
     </article>
@@ -23,4 +36,8 @@ const { Content } = await render(projet);
 
 <style>
   .retour { margin: 0; font-size: 0.95rem; }
+  figure {margin:1rem 0 2rem;}
+  img {width:100%;height:auto;max-height:14rem;object-fit:cover;border-radius:1rem;}
+  ol {display:flex;flex-wrap:wrap;list-style:none;padding:0;gap:.45rem;font-size:.95rem;}
+  li:not(:last-child)::after {content:' →';color:var(--accent);}
 </style>

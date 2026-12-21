@@ -3,24 +3,23 @@ titre: Parcours de Thomas Lahely
 url: /a-propos
 ---
 
-# Parcours de Thomas Lahely
+# Mon parcours
 
 <!-- Rempli le 15/12/2026 à partir de ~/Downloads/CV_Thomas_LAHELY_Stage_IA.pdf (CV du 11/12/2026).
      Volontairement absents : numéro de téléphone, nom de l'encadrant du MATIM. -->
 
 ## Présentation
 
-Thomas Lahely est étudiant en Master 2 Intelligence Artificielle à l'Université de Reims
-Champagne-Ardenne. Il conçoit des outils d'intelligence artificielle de bout en bout, de la
+Je suis étudiant en Master 2 Intelligence Artificielle à l'Université de Reims
+Champagne-Ardenne. Je conçois des outils d'intelligence artificielle de bout en bout, de la
 donnée jusqu'au déploiement : un assistant documentaire (RAG) évalué sur des questions
 annotées, des modèles prédictifs interprétables servis par une API, et le serveur qui
 héberge ce portfolio.
 
 ## Recherche de stage
 
-Thomas Lahely recherche un stage de fin d'études en intelligence artificielle, à partir de
-début mars 2027. On peut le contacter par email, sur LinkedIn ou via GitHub (liens en bas
-de chaque page du site).
+Je recherche un stage de fin d'études en intelligence artificielle, à partir de
+début mars 2027. [Écrivez-moi](mailto:thomasun59@gmail.com) pour en discuter.
 
 ## Formation
 
@@ -46,8 +45,8 @@ de chaque page du site).
 
 ## Expérience : assistant de recherche au laboratoire MATIM (2026)
 
-D'avril à juin 2026, Thomas a été assistant de recherche en machine learning et simulation
-par éléments finis au laboratoire MATIM de l'Université de Reims. Il a prédit le module de
+D'avril à juin 2026, j’ai été assistant de recherche en machine learning et simulation
+par éléments finis au laboratoire MATIM de l'Université de Reims. J’ai prédit le module de
 Young de fibres végétales par apprentissage supervisé, à partir de simulations Abaqus
 décrites par 11 descripteurs, travaillé la réduction de dimension et la résolution d'un
 problème inverse, et développé des interfaces de prédiction avec Streamlit et PyQt6.
@@ -55,19 +54,19 @@ Détails : [prédiction des propriétés de fibres végétales](/projets/recherc
 
 ## Expérience : chargé de middle office chez BforBank (2025)
 
-En juillet et août 2025, Thomas a été chargé de middle office au service Monétique de
+En juillet et août 2025, j’ai été chargé de middle office au service Monétique de
 BforBank, à Paris La Défense : suivi des opérations monétiques et coordination entre les
 services.
 
 ## Expérience : développeur mobile full stack au LAB-I (2025)
 
-D'avril à juillet 2025, au LAB-I de l'Université de Reims Champagne-Ardenne, Thomas a
+D'avril à juillet 2025, au LAB-I de l'Université de Reims Champagne-Ardenne, j’ai
 développé une application mobile en React Native (Expo) et une application web en React.js,
 avec un backend Node.js/Express, une API REST et une base PostgreSQL (ORM Prisma).
 
 ## Expérience : serveur en événementiel (2022 – 2026)
 
-De juillet 2022 à juin 2026, en parallèle de ses études, Thomas a travaillé comme serveur en
+De juillet 2022 à juin 2026, en parallèle de mes études, j’ai travaillé comme serveur en
 événementiel pour Marc Morel Traiteur et Philippet-Traiteur, à Reims.
 
 ## Distinctions

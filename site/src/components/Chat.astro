@@ -8,8 +8,11 @@ const suggestions = [
 ];
 ---
 
-<button id="chat-ouvrir" class="chat-bouton" aria-expanded="false" aria-controls="chat-panneau">
-  Poser une question
+<button id="chat-ouvrir" aria-label="Poser une question" class="chat-bouton" aria-expanded="false" aria-controls="chat-panneau">
+  <span>Poser une question</span>
+  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+    <path d="M5 18a9 9 0 1 1 4 2L3 22Z M8 10h8m-8 4h5"/>
+  </svg>
 </button>
 
 <section id="chat-panneau" class="chat-panneau" role="dialog" aria-label="Assistant du portfolio" hidden>
@@ -314,6 +317,12 @@ const suggestions = [
     box-shadow: 0 4px 16px rgb(0 0 0 / 0.18);
     transition: transform 160ms var(--ease-out), background-color 150ms ease,
                 opacity 200ms ease, visibility 0s linear 0s;
+  }
+  .chat-bouton svg { display:none; }
+  @media(max-width:40rem) {
+    .chat-bouton { padding:0; width:48px; height:48px; }
+    .chat-bouton span { display:none; }
+    .chat-bouton svg { display:block; margin:auto; }
   }
   .chat-bouton[hidden] { display: none; }
   /* Accueil : effacé tant que l'assistant de la page est à l'écran (sortie plus rapide que l'entrée) */

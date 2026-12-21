@@ -3,11 +3,11 @@ titre: "Projet — IA embarquée : capteur autonome de biodiversité sur ESP32 (
 url: /projets/capteur-biodiversite-esp32
 ---
 
-# Projet — IA embarquée : capteur autonome de biodiversité sur ESP32 (chants d'oiseaux)
+# IA embarquée : capteur autonome de biodiversité sur ESP32 (chants d'oiseaux)
 
 ## Résumé
 
-Thomas a réalisé un projet d'IA embarquée (TinyML) : un capteur autonome qui reconnaît des
+J’ai réalisé un projet d'IA embarquée (TinyML) : un capteur autonome qui reconnaît des
 chants d'oiseaux en temps réel, directement sur un microcontrôleur ESP32-S3, sans connexion réseau.
 
 ## IA embarquée sur ESP32 : la classification audio sur le microcontrôleur

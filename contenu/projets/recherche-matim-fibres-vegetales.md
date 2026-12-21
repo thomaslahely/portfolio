@@ -3,12 +3,12 @@ titre: Projet — prédiction des propriétés de fibres végétales par machine
 url: /projets/recherche-matim-fibres-vegetales
 ---
 
-# Projet — prédiction des propriétés de fibres végétales par machine learning (laboratoire MATIM)
+# Prédiction des propriétés de fibres végétales par machine learning (laboratoire MATIM)
 
 ## Résumé
 
 Assistant de recherche au laboratoire MATIM de l'Université de Reims (avril – juin 2026),
-Thomas a prédit le module de Young (la rigidité) de fibres végétales par apprentissage
+j’ai prédit le module de Young (la rigidité) de fibres végétales par apprentissage
 supervisé, à partir de simulations par éléments finis.
 
 ## Des simulations par éléments finis comme données
@@ -21,7 +21,7 @@ son module de Young à partir de ces descripteurs, sans relancer de simulation.
 
 ## Réduction de dimension et problème inverse
 
-Thomas a appliqué des méthodes de réduction de dimension aux descripteurs, puis résolu un
+J’ai appliqué des méthodes de réduction de dimension aux descripteurs, puis résolu un
 problème inverse : remonter des propriétés recherchées vers les caractéristiques de la
 fibre qui les produisent.
 
@@ -29,7 +29,7 @@ fibre qui les produisent.
 
 ## Des interfaces pour les chercheurs
 
-Pour que les chercheurs puissent utiliser les modèles sans écrire de code, Thomas a
+Pour que les chercheurs puissent utiliser les modèles sans écrire de code, j’ai
 développé deux interfaces de prédiction : une application web avec Streamlit et une
 application de bureau avec PyQt6.
 

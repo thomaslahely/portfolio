@@ -3,13 +3,13 @@ titre: Projet — jeu des allumettes sur Arduino avec IA Minimax
 url: /projets/jeu-allumettes-arduino
 ---
 
-# Projet — jeu des allumettes sur Arduino avec IA Minimax
+# Jeu des allumettes sur Arduino avec IA Minimax
 
 <!-- À COMPLÉTER : contexte (cours ? projet perso ?), durée, ce que tu as appris. -->
 
 ## Résumé
 
-Thomas a programmé en C++ le jeu des 21 allumettes sur une carte Arduino (Elegoo Mega
+J’ai programmé en C++ le jeu des 21 allumettes sur une carte Arduino (Elegoo Mega
 2560), avec un écran LCD 16x2 et un clavier matriciel 4x4. Le joueur affronte
 l'ordinateur, qui joue grâce à l'algorithme Minimax.
 Code source : [dépôt jeu-allumettes-arduino](https://github.com/thomaslahely/jeu-allumettes-arduino).
@@ -23,7 +23,7 @@ minimise. Il joue ainsi de façon optimale : il gagne toujours s'il commence, en
 
 ## Électronique et systèmes embarqués
 
-Thomas a réalisé le câblage sur breadboard (écran LCD, potentiomètre de contraste,
+J’ai réalisé le câblage sur breadboard (écran LCD, potentiomètre de contraste,
 clavier matriciel) et utilisé les bibliothèques Arduino `LiquidCrystal` et `Keypad`
 pour l'affichage et la saisie.
 

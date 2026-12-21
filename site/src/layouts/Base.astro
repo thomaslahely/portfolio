@@ -56,11 +56,15 @@ const image = new URL('/og.png', Astro.site).href;
     <!-- Premier élément atteint au clavier : saute l'en-tête. Invisible tant qu'il n'a pas le focus. -->
     <a class="evitement" href="#contenu">Aller au contenu</a>
     <header class="entete">
-      <a class="logo" href="/">Thomas Lahely</a>
+      <a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="var(--accent)" stroke-width="2.6" aria-hidden="true">{[0,6,12].map(y=><path d={`M2 ${y+13} Q9 ${y-1} 16 ${y+9} T30 ${y+5}`}/>)}</svg>Thomas Lahely</a>
       <nav aria-label="Navigation principale">
         <!-- « / » final partout : sans lui, le serveur répond d'abord par une redirection 308 -->
         <a href="/projets/" aria-current={actif('/projets')}>Projets</a>
         <a href="/a-propos/" aria-current={actif('/a-propos')}>À propos</a>
+      <a href="/#contact">Contact</a>
+        <button id="theme" aria-label="Changer de thème" hidden>
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+        </button>
       </nav>
     </header>
 
@@ -75,6 +79,29 @@ const image = new URL('/og.png', Astro.site).href;
     </footer>
 
     <Chat />
+    <script>
+      const theme = document.querySelector<HTMLButtonElement>('#theme')!;
+      const root = document.documentElement;
+      theme.hidden = false;
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'dark' || saved === 'light') root.dataset.theme = saved;
+      } catch {}
+      theme.onclick = () => {
+        root.dataset.theme = getComputedStyle(root).colorScheme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+      };
+      const copy = document.querySelector<HTMLButtonElement>('#copier');
+      if (copy && navigator.clipboard) {
+        copy.hidden = false;
+        copy.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(document.querySelector('#mail')!.textContent!.trim());
+            copy.textContent = 'Adresse copiée';
+          } catch { copy.textContent = 'Sélectionnez l’adresse pour la copier'; }
+        };
+      }
+    </script>
   </body>
 </html>
 
@@ -98,14 +125,13 @@ const image = new URL('/og.png', Astro.site).href;
     --police: 'Schibsted Grotesk Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     color-scheme: light;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --fond: #111614;
-      --surface: #19201d;
+  :root:not([data-theme="light"]) {
+      --fond: #0a1212;
+      --surface: #111e1e;
       --texte: #e5ece8;
-      --discret: #9aa8a1;
+      --discret: #afbfbc;
       --bordure: #2b3531;
-      --accent: #6ccb9c;
+      --accent: #89ebc3;
       --accent-fort: #8ad8b1;
       --accent-pale: #1c2d25;
       --accent-texte: #0c1310;
@@ -113,7 +139,6 @@ const image = new URL('/og.png', Astro.site).href;
       --ok: #4fd08a;
       --erreur: #ff9b8f;
       color-scheme: dark;
-    }
   }
 
   * { box-sizing: border-box; }
@@ -162,7 +187,7 @@ const image = new URL('/og.png', Astro.site).href;
   main {
     flex: 1;
     width: 100%;
-    max-width: 72rem;
+    max-width: 76rem;
     margin: 0 auto;
     padding: 2.5rem 1.5rem 4rem;
   }
@@ -194,7 +219,7 @@ const image = new URL('/og.png', Astro.site).href;
     gap: 0 1.5rem;
     align-items: center;
     justify-content: space-between;
-    max-width: 72rem;
+    max-width: 76rem;
     width: 100%;
     margin: 0 auto;
     padding: 0.75rem 1.5rem 0; /* les liens font 44 px de haut : le texte reste à la même place qu'avant */
@@ -216,4 +241,37 @@ const image = new URL('/og.png', Astro.site).href;
     font-size: 0.95rem;
   }
   .pied a { color: var(--discret); }
+
+  .logo { gap: .65rem; font-size: 1.15rem; }
+  .entete { padding-block: 1.2rem; }
+  .entete nav { align-items:center; gap:clamp(.65rem,3vw,2.4rem); font-size:.96rem; }
+  button { font:inherit; cursor:pointer; color:inherit; }
+  #theme { border:0; background:none; padding:0; width:44px; height:44px; }
+  #theme svg { vertical-align:middle; }
+  .action { display:inline-flex; align-items:center; justify-content:center; gap:.6rem; padding:.78rem 1.15rem; border-radius:.65rem; background:var(--accent); color:var(--accent-texte); font-size:.96rem; font-weight:650; text-decoration:none; }
+  .action:hover { background:var(--accent-fort); }
+  .grille { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:2.4rem 1.5rem; }
+  .lecture, .grille, main { overflow-wrap:anywhere; }
+  .lecture h1 { font-size:clamp(2rem,4vw,3rem); letter-spacing:-.045em; }
+  .lecture h2 { margin-top:2rem; }
+  .lecture p, .lecture li { color:var(--discret); }
+  .lecture strong { color:var(--texte); }
+  @media(max-width:36rem){
+    .entete,main { padding:1rem; }
+    .entete { gap:0; }
+    .logo {font-size:1rem}
+    .entete nav {font-size:.875rem; gap:.8rem}
+    .entete nav a[href="/#contact"] {display:none}
+    .logo svg {width:23px}
+    .logo {gap:.35rem}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    button,.action {transition:transform 150ms var(--ease-out)}
+    button:active,.action:active {transform:scale(.97)}
+  }
+  @media(max-width:22rem){
+    .logo svg { display:none; }
+    .logo,.entete nav { font-size:.82rem; }
+    .entete nav { gap:.6rem; }
+  }
 </style>

@@ -3,13 +3,13 @@ titre: Projet — travaux pratiques Unity (personnage, IA de poursuite, grues ar
 url: /projets/unity-jeux
 ---
 
-# Projet — travaux pratiques Unity
+# Travaux pratiques Unity
 
 <!-- À COMPLÉTER : cours et année, captures d'écran ou vidéo à ajouter sur le site. -->
 
 ## Résumé
 
-Trois travaux pratiques réalisés pendant ses études avec le moteur de jeu Unity et le
+Trois travaux pratiques réalisés pendant mes études avec le moteur de jeu Unity et le
 langage C# : contrôle d'un personnage poursuivi par un ennemi, puis deux simulations
 physiques de grues articulées.
 Code source : [dépôt Unity](https://github.com/thomaslahely/Unity).

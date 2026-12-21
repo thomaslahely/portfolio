@@ -3,11 +3,11 @@ titre: Projet — serveur personnel lahely.fr
 url: /projets/vps-lahely
 ---
 
-# Projet — serveur personnel lahely.fr
+# Serveur personnel lahely.fr
 
 ## Objectif du projet
 
-Thomas a installé et administre son propre serveur (VPS OVHcloud sous Ubuntu)
+J’ai installé et j’administre mon propre serveur (VPS OVHcloud sous Ubuntu)
 pour apprendre l'administration système en conditions réelles. Ce serveur héberge
 le portfolio lahely.fr, ce chatbot, et plusieurs services auto-hébergés.
 
@@ -35,11 +35,11 @@ sous-domaine demande seulement trois lignes de configuration Caddy.
   fermées et 2FA.
 - Le chatbot RAG du portfolio (voir le projet « chatbot du portfolio »).
 
-## Ce que Thomas a appris
+## Ce que j’ai appris
 
 Le piège principal rencontré : les ports publiés par Docker contournent le pare-feu ufw.
 La règle adoptée est donc qu'aucun conteneur, à part Caddy, ne publie de port public.
-Thomas a aussi appris à toujours valider une configuration avant de la recharger
+J’ai aussi appris à toujours valider une configuration avant de la recharger
 (`caddy validate`, `sshd -t`) et à vérifier chaque changement (curl, logs, dig).
 
 ## Technologies

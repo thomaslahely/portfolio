@@ -3,7 +3,7 @@ titre: Projet — conception d'une base de données pour un cabinet de conseil (
 url: /projets/base-de-donnees-cabinet-conseil
 ---
 
-# Projet — conception d'une base de données pour un cabinet de conseil
+# Conception d'une base de données pour un cabinet de conseil
 
 <!-- À COMPLÉTER : année, seul ou en groupe, SGBD utilisé si implémentation. -->
 

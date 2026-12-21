@@ -3,18 +3,18 @@ titre: Projet — chatbot RAG du portfolio
 url: /projets/chatbot-rag-portfolio
 ---
 
-# Projet — chatbot RAG du portfolio
+# Chatbot RAG du portfolio
 
 ## Résumé
 
 Le chatbot de ce portfolio est un système de RAG (Retrieval-Augmented Generation)
-codé à la main par Thomas, sans framework comme LangChain ou LlamaIndex. Il répond aux
-questions des visiteurs sur le parcours et les projets de Thomas, en s'appuyant
+que j’ai codé en Python, sans framework comme LangChain ou LlamaIndex. Il répond aux
+questions des visiteurs sur mon parcours et mes projets, en s'appuyant
 uniquement sur le contenu du portfolio et en citant ses sources.
 
 ## Fonctionnement du RAG
 
-Les pages du portfolio (écrites en Markdown) et les README des dépôts GitHub de Thomas
+Les pages du portfolio (écrites en Markdown) et les README de mes dépôts GitHub
 sont découpées en passages selon leurs titres et paragraphes. Chaque passage est
 transformé en vecteur avec le modèle d'embeddings multilingue
 `intfloat/multilingual-e5-small`. À chaque question, le chatbot calcule la similarité
@@ -33,7 +33,7 @@ pages utilisées. Les réponses s'affichent au fil de l'eau (streaming).
 
 ## Évaluation et itérations
 
-Thomas a appliqué la méthode de son précédent projet de RAG sur des cours (mesure du
+J’ai appliqué la méthode de mon précédent projet de RAG sur des cours (mesure du
 recall@k et calibrage du seuil de refus). Un exemple d'itération : la question
 « Thomas a-t-il fait du clustering ? » ne trouvait le bon dépôt qu'au 8e rang, car le
 mot « clustering » n'apparaissait pas dans son README. La solution a été double :
@@ -42,11 +42,13 @@ qu'utilise un recruteur.
 
 ## Architecture et déploiement
 
-API en Python avec FastAPI, conteneurisée avec Docker et hébergée sur le serveur
-personnel de Thomas, derrière le reverse proxy Caddy (HTTPS automatique).
+API en Python avec FastAPI, conteneurisée avec Docker et hébergée sur mon serveur
+personnel, derrière le reverse proxy Caddy (HTTPS automatique).
 Voir aussi le [serveur personnel lahely.fr](/projets/vps-lahely/).
 
 ## Technologies
 
 Python, FastAPI, sentence-transformers, NumPy, API Claude (Anthropic), Server-Sent
 Events, Docker, Caddy.
+
+[Voir le code du portfolio sur GitHub](https://github.com/thomaslahely/portfolio)

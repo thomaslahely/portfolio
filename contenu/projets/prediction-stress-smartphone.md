@@ -3,7 +3,7 @@ titre: Projet — prédiction du stress et de la productivité à partir de donn
 url: /projets/prediction-stress-smartphone
 ---
 
-# Projet — prédiction du stress et de la productivité
+# Prédiction du stress et de la productivité
 
 <!-- À COMPLÉTER (le dépôt DataS n'a pas de README) : données utilisées, modèles testés,
      métriques obtenues, forme de l'application (Streamlit ? API ?), contexte. -->

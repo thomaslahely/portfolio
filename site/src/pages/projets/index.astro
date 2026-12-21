@@ -1,20 +1,36 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CarteProjet from '../../components/CarteProjet.astro';
-import { projetsTries } from '../../lib/projets';
-
+import { projetsTries, fiches } from '../../lib/projets';
 const projets = await projetsTries();
+const domaines = new Set(projets.map(p=>fiches[p.id]?.[0] ?? 'Autres'));
 ---
-
 <Base titre="Projets">
   <h1>Projets</h1>
-  <div class="grille">
-    {projets.map((projet) => <CarteProjet projet={projet} />)}
+  <div hidden id="filtres" role="group" aria-label="Filtrer par domaine">
+    {['Tous', ...domaines].map(d=><button aria-pressed={d==='Tous'}>{d}</button>)}
+    <output aria-live="polite">{projets.length} projets</output>
   </div>
+  <div class="grille">{projets.map(projet=><CarteProjet projet={projet}/>)}</div>
 </Base>
-
+<script>
+  const filtres = document.querySelector<HTMLElement>('#filtres')!;
+  const boutons = filtres.querySelectorAll('button');
+  const cartes = document.querySelectorAll<HTMLElement>('[data-domaine]');
+  filtres.hidden = false;
+  boutons.forEach(b => b.onclick = () => {
+    boutons.forEach(other=>other.setAttribute('aria-pressed',String(other===b)));
+    let n=0;
+    cartes.forEach(c=>{
+      c.hidden=b.textContent!=='Tous' && c.dataset.domaine!==b.textContent;
+      if (!c.hidden) n++;
+    });
+    filtres.querySelector('output')!.textContent=n+' projet'+(n>1?'s':'');
+  });
+</script>
 <style>
-  .grille { display: grid; gap: 1rem; }
-  @media (min-width: 640px) { .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 960px) { .grille { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  #filtres:not([hidden]) {display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin:2rem 0;}
+  button {background:transparent; min-height:44px; border:1px solid var(--bordure); border-radius:2rem; padding:.45rem 1rem; font-size:.95rem;}
+  button[aria-pressed=true] {background:var(--accent); color:var(--accent-texte);}
+  output {margin-left:auto;color:var(--discret);}
 </style>

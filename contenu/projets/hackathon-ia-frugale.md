@@ -3,14 +3,14 @@ titre: Projet — hackathon « IA frugale et efficiente », prix SEN-S
 url: /projets/hackathon-ia-frugale
 ---
 
-# Projet — hackathon « IA frugale et efficiente », prix SEN-S
+# Hackathon « IA frugale et efficiente », prix SEN-S
 
 <!-- Code : ~/Cours/MasterM2IA/eventfrugale/Hackathon-URCA-2026 (dépôt d'équipe, pas de lien public). -->
 
 ## Résumé
 
 Lauréat du prix SEN-S au hackathon « IA frugale et efficiente » de l'Université de Reims
-(décembre 2026). En équipe, Thomas a mesuré l'énergie et le CO₂ de trois façons de simuler
+(décembre 2026). En équipe, j’ai mesuré l'énergie et le CO₂ de trois façons de simuler
 la croissance d'une tumeur cérébrale : jusqu'à 33 fois moins d'énergie pour un résultat
 identique.
 

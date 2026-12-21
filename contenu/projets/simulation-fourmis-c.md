@@ -3,7 +3,7 @@ titre: Projet — simulation multithreadée de fourmis en C (ncurses, pthread)
 url: /projets/simulation-fourmis-c
 ---
 
-# Projet — simulation multithreadée de fourmis en C
+# Simulation multithreadée de fourmis en C
 
 <!-- À COMPLÉTER : cours (système / programmation concurrente ?), année,
      difficultés rencontrées (synchronisation, interblocages…). -->
@@ -16,7 +16,7 @@ Code source : [dépôt ncurses-fourmis-simulation](https://github.com/thomaslahe
 
 ## Programmation concurrente : un thread par fourmi
 
-Thomas a utilisé la bibliothèque POSIX `pthread` : chaque fourmi ajoutée crée un
+J’ai utilisé la bibliothèque POSIX `pthread` : chaque fourmi ajoutée crée un
 thread, supprimé quand la fourmi disparaît. L'accès concurrent à la grille partagée
 est protégé par des mutex pour éviter les conflits entre threads.
 

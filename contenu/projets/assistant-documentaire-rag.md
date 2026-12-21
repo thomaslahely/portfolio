@@ -3,19 +3,17 @@ titre: Projet — assistant documentaire local (RAG) sur des cours
 url: /projets/assistant-documentaire-rag
 ---
 
-# Projet — assistant documentaire local (RAG) sur des cours
+# Assistant documentaire local (RAG) sur des cours
 
 <!-- Code : ~/Cours/MasterM2IA/rag-cours (pas de dépôt public). -->
 
 ## Résumé
 
-Un assistant qui répond aux questions sur un corpus de 59 PDF de cours hétérogènes, en
-s'appuyant sur les passages retrouvés. Évalué sur 100 questions annotées : le bon passage
-figure dans les 5 premiers résultats dans 94,4 % des cas (recall@5).
+J’ai construit un assistant qui interroge 59 PDF de cours sans envoyer les documents à un service externe. Pour 85 des 90 questions avec réponse, au moins un des cinq premiers passages provient d’un document attendu.
 
 ## Pipeline du RAG
 
-Thomas a construit toute la chaîne du RAG (Retrieval-Augmented Generation) en Python :
+J’ai construit toute la chaîne du RAG (Retrieval-Augmented Generation) en Python :
 ingestion des PDF, découpage en passages, index vectoriel multilingue avec le modèle
 d'embeddings E5 (`intfloat/multilingual-e5-small`, via sentence-transformers), recherche
 sémantique, puis génération de la réponse par un modèle de langage exécuté en local, sans
@@ -25,10 +23,11 @@ envoyer les documents à un service externe.
 
 ## Évaluation du moteur de recherche
 
-Plutôt que de juger les réponses « à l'œil », Thomas a annoté 100 questions avec les
-passages attendus, puis mesuré le recall@k de la recherche (à 1, 5, 10 et 30 résultats).
-Résultat : un recall@5 de 94,4 %. L'écart entre recall@30 et recall@5 donne le gain maximal
-qu'un reranker pourrait encore apporter.
+J’ai annoté 100 questions. Pour 90 d’entre elles, j’ai indiqué les documents qui contiennent la réponse. Les 10 autres servent à vérifier si l’assistant sait refuser une question hors corpus.
+
+Je classe les passages par similarité avec la question, puis je vérifie le document d’origine de chacun des cinq premiers passages. Le moteur retrouve au moins un document attendu pour **85 questions sur 90**, soit **94,4 % de recall@5**.
+
+Cette mesure évalue la sélection des documents. Un passage issu du bon PDF peut être trop vague pour répondre. Il faut donc évaluer séparément la précision du passage et la qualité de la réponse générée.
 
 ## Savoir ne pas répondre : le seuil de refus
 

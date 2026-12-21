@@ -3,7 +3,7 @@ titre: Projet — clustering (K-Means, Fuzzy C-Means) et analyse de sentiments
 url: /projets/clustering-kmeans-nlp
 ---
 
-# Projet — clustering (K-Means, Fuzzy C-Means) et analyse de sentiments
+# Clustering (K-Means, Fuzzy C-Means) et analyse de sentiments
 
 <!-- À COMPLÉTER : dans quel cours / quelle année ? seul ou en binôme ?
      Ce que tu as appris, une difficulté rencontrée, un résultat chiffré du rapport. -->
@@ -18,14 +18,14 @@ Code source : [dépôt KmeansFMeans](https://github.com/thomaslahely/KmeansFMean
 
 ## Clustering et apprentissage non supervisé : K-Means implémenté à la main
 
-Thomas a implémenté l'algorithme K-Means sans bibliothèque : calcul des distances
+J’ai implémenté l'algorithme K-Means sans bibliothèque : calcul des distances
 euclidiennes, affectation de chaque point au centroïde le plus proche, mise à jour des
 centroïdes et critère de convergence. Chaque itération est visualisée avec matplotlib,
 et le résultat est comparé à l'implémentation de scikit-learn.
 
 ## Comparaison K-Means / Fuzzy C-Means et indice de Dunn
 
-Sur des jeux de données synthétiques générés avec `make_blobs`, Thomas compare K-Means
+Sur des jeux de données synthétiques générés avec `make_blobs`, Je compare K-Means
 (avec trois stratégies d'initialisation des centroïdes) et Fuzzy C-Means, un clustering
 flou où chaque point a un degré d'appartenance à chaque cluster. La qualité des
 partitions est mesurée avec l'indice de Dunn. Les conclusions sont détaillées dans un

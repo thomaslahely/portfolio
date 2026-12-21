@@ -3,7 +3,7 @@ titre: Projet — application web Olympique (Laravel)
 url: /projets/olympique-laravel
 ---
 
-# Projet — application web Olympique (Laravel)
+# Application web Olympique (Laravel)
 
 <!-- À COMPLÉTER (page très courte : le README du dépôt est celui par défaut de Laravel) :
      que fait l'application ? fonctionnalités, base de données, contexte (cours, année),
