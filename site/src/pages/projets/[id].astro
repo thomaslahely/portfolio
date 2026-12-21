@@ -28,7 +28,7 @@ const { Content } = await render(projet);
       <img src={`/figure-${illustration}.webp`} width="960" height="440" alt=""/>
       <ol aria-label="Étapes du projet">{etapes[illustration].map(texte=><li>{texte}</li>)}</ol>
     </figure>}
-    <article>
+    <article class:list={{ matim: projet.id === 'recherche-matim-fibres-vegetales' }}>
       <Content />
     </article>
   </div>
@@ -40,4 +40,23 @@ const { Content } = await render(projet);
   img {width:100%;height:auto;max-height:14rem;object-fit:cover;border-radius:1rem;}
   ol {display:flex;flex-wrap:wrap;list-style:none;padding:0;gap:.45rem;font-size:.95rem;}
   li:not(:last-child)::after {content:' →';color:var(--accent);}
+  .matim :global(table) {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: clamp(.85rem, 2.5vw, 1rem);
+    line-height: 1.4;
+    margin-block: 1.6rem;
+  }
+  .matim :global(th), .matim :global(td) {
+    padding: .8rem clamp(.3rem, 1.5vw, .8rem);
+    border-bottom: 1px solid var(--bordure);
+    text-align: right;
+  }
+  .matim :global(th) { background:var(--accent-pale); }
+  .matim :global(tr > :first-child) { text-align:left; width:45%; }
+  .matim :global(td:not(:first-child)) { white-space:nowrap; }
+  .matim :global(a[href^="/matim/"]) {display:block; cursor:zoom-in; margin-top:2rem;}
+  .matim :global(img) {display:block; width:100%; height:auto; border-radius:.6rem; background:white;}
+  .matim :global(p:has(> em:only-child)) {font-size:.94rem; line-height:1.55; margin:0 0 2.2rem;}
+  .matim :global(em:only-child) {font-style:normal;}
 </style>
